@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Family Console · Kid Firewall synthetic lab</title>
+  <link rel="stylesheet" href="console.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23157965%27/%3E%3Cpath d=%27M16 6l8 3v6c0 5-3.4 8.6-8 11-4.6-2.4-8-6-8-11V9z%27 fill=%27%23f4f7f2%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="planner.css">
+  <link rel="stylesheet" href="tools.css">
+  <script src="locale.js" defer></script>
+  <script src="planner.js" defer></script>
+  <script src="tools.js" defer></script>
+  <link rel="stylesheet" href="hub.css">
+  <link rel="stylesheet" href="compare.css">
+  <script src="hub.js" defer></script>
+  <script src="compare.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="wordmark">Kid<span>Firewall</span></span>
+    <span class="wordmark-sub">Family Console</span>
+    <span class="lab-badge">Synthetic lab · v11.0.0</span>
+  </div>
+  <div class="topbar-status">
+    <div id="language-switch" data-localized="true" role="group" aria-label="Language / Ngôn ngữ">
+      <button type="button" data-lang="en" aria-pressed="true" lang="en" aria-label="English">EN</button>
+      <button type="button" data-lang="vi" aria-pressed="false" lang="vi" aria-label="Tiếng Việt">VI</button>
+    </div>
+    <span class="pill neutral" id="persistence-badge" data-testid="persistence-badge"
+      title="Waiting for the server…">Ephemeral session</span>
+    <div class="conn" role="status" aria-live="polite">
+      <span class="conn-dot" id="conn-dot" aria-hidden="true"></span>
+      <span id="conn-status">Connecting…</span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <details class="lab-summary" id="lab-scope">
+    <summary data-localized="true"><span class="en10">Practice with sample data · No real apps are controlled</span><span class="vi10">Dùng dữ liệu mẫu · Không kiểm soát ứng dụng thật</span></summary>
+    <strong>Lab scope.</strong> This is an isolated, synthetic demonstration lab. Every device label is
+    fictional, every policy is sample data, and nothing here enforces, monitors, filters or measures
+    real traffic or real devices. Schedule windows, exceptions and request decisions are synthetic
+    decisions only — they never control vendor apps or real handsets. All communication stays on
+    loopback within this lab session.
+  </details>
+
+  <nav class="mainnav" role="tablist" aria-label="Console sections" id="mainnav" data-testid="mainnav">
+    <button type="button" role="tab" class="navtab" id="navtab-overview" data-section="overview"
+      aria-controls="section-overview" aria-selected="true" data-testid="nav-overview">Overview</button>
+    <button type="button" role="tab" class="navtab" id="navtab-devices" data-section="devices"
+      aria-controls="section-devices" aria-selected="false" tabindex="-1" data-testid="nav-devices">Devices</button>
+    <button type="button" role="tab" class="navtab" id="navtab-profiles" data-section="profiles"
+      aria-controls="section-profiles" aria-selected="false" tabindex="-1" data-testid="nav-profiles">Profiles</button>
+    <button type="button" role="tab" class="navtab" id="navtab-schedules" data-section="schedules"
+      aria-controls="section-schedules" aria-selected="false" tabindex="-1" data-testid="nav-schedules">Schedules</button>
+    <button type="button" role="tab" class="navtab" id="navtab-exceptions" data-section="exceptions"
+      aria-controls="section-exceptions" aria-selected="false" tabindex="-1" data-testid="nav-exceptions">Exceptions<span class="nav-badge" id="nav-badge-exceptions" data-testid="nav-badge-exceptions" hidden>0</span></button>
+    <button type="button" role="tab" class="navtab" id="navtab-requests" data-section="requests"
+      aria-controls="section-requests" aria-selected="false" tabindex="-1" data-testid="nav-requests">Requests<span class="nav-badge" id="nav-badge-requests" data-testid="nav-badge-requests" hidden>0</span></button>
+    <button type="button" role="tab" class="navtab" id="navtab-audit" data-section="audit"
+      aria-controls="section-audit" aria-selected="false" tabindex="-1" data-testid="nav-audit">Audit</button>
+  </nav>
+
+  <!-- ══ Section: Overview ═══════════════════════════════════════ -->
+  <section class="section-panel" id="section-overview" role="tabpanel" aria-labelledby="navtab-overview">
+    <div id="family-hub" data-localized="true"></div>
+    <div class="panel wide" id="lab-simulator" data-localized="true"></div>
+    <details class="lab-summary status-more" id="server-details">
+      <summary data-localized="true"><span class="en10">Server and storage details</span><span class="vi10">Chi tiết máy chủ và lưu trữ</span></summary>
+    <section class="panel" aria-labelledby="h-labstatus">
+      <p class="eyebrow">Lab status</p>
+      <h2 id="h-labstatus">Server overview</h2>
+      <dl class="status-list">
+        <div class="status-row">
+          <dt>Global version</dt>
+          <dd><span class="pill neutral" id="global-version" data-testid="global-version">v—</span></dd>
+        </div>
+        <div class="status-row">
+          <dt>Persistence</dt>
+          <dd id="card-persistence">Waiting for the server…</dd>
+        </div>
+        <div class="status-row">
+          <dt>Profiles</dt>
+          <dd id="card-profiles">—</dd>
+        </div>
+        <div class="status-row">
+          <dt>Devices</dt>
+          <dd id="card-devices" data-testid="card-devices">—</dd>
+        </div>
+        <div class="status-row">
+          <dt>Pending requests</dt>
+          <dd id="card-requests" data-testid="card-requests">—</dd>
+        </div>
+        <div class="status-row">
+          <dt>Active exceptions</dt>
+          <dd id="card-exceptions" data-testid="card-exceptions">—</dd>
+        </div>
+        <div class="status-row">
+          <dt>Schedule windows</dt>
+          <dd id="card-schedules" data-testid="card-schedules">—</dd>
+        </div>
+        <div class="status-row">
+          <dt>Server timezone</dt>
+          <dd id="card-timezone" data-testid="card-timezone">—</dd>
+        </div>
+        <div class="status-row">
+          <dt>Server local time</dt>
+          <dd id="card-server-time" data-testid="card-server-time">—</dd>
+        </div>
+      </dl>
+      <p class="fine">Every publish, restore, assignment, schedule change, exception and request
+        decision allocates a new, increasing global version. Admin writes are optimistic: they carry
+        the latest known version and are rejected as stale if the server moved on.</p>
+      <p class="fine" id="contact-note">Contact reflects the last successful acknowledgment only —
+        a device whose last ACK is older than 30 seconds is shown as
+        <strong>no recent contact</strong>; revoked devices never imply reachability. Devices with
+        auto-sync off are never contacted between manual syncs.</p>
+      <p class="notice warning" id="manage-missing" role="status" hidden>
+        This server exposes no <code>/api/manage</code>. The console is running
+        on the legacy <code>/api/family</code> state: schedules, exceptions, requests, audit and
+        effective-policy views are unavailable until the server exposes the manage API.
+      </p>
+    </section>
+    </details>
+  </section>
+
+  <!-- ══ Section: Devices ════════════════════════════════════════ -->
+  <section class="section-panel" id="section-devices" role="tabpanel" aria-labelledby="navtab-devices" hidden>
+    <div class="grid">
+
+      <!-- ── Pairing ─────────────────────────────────────────────── -->
+      <section class="panel" aria-labelledby="h-pair">
+        <p class="eyebrow">Step 1</p>
+        <h2 id="h-pair">Pair a lab device</h2>
+        <p class="muted">Choose one of the seven approved synthetic devices. The platform is set
+          automatically and cannot be changed. A freshly paired device always starts on the
+          <strong>Home</strong> profile.</p>
+
+        <form id="invite-form" class="stack" novalidate>
+          <fieldset class="choice-set" id="invite-labels" data-testid="invite-labels">
+            <legend>Approved devices</legend>
+            <label class="check"><input type="radio" name="invite-label" id="invite-pixel-3" value="Pixel 3" data-platform="android">Pixel 3 <small>Android</small></label>
+            <label class="check"><input type="radio" name="invite-label" id="invite-pixel-6" value="Pixel 6" data-platform="android">Pixel 6 <small>Android</small></label>
+            <label class="check"><input type="radio" name="invite-label" id="invite-iphone-se" value="iPhone SE" data-platform="ios">iPhone SE <small>iOS</small></label>
+            <label class="check"><input type="radio" name="invite-label" id="invite-iphone-16" value="iPhone 16" data-platform="ios">iPhone 16 <small>iOS</small></label>
+            <label class="check"><input type="radio" name="invite-label" id="invite-iphone-17-pro-max" value="iPhone 17 Pro Max" data-platform="ios">iPhone 17 Pro Max <small>iOS</small></label>
+            <label class="check"><input type="radio" name="invite-label" id="invite-ipad-air" value="iPad Air" data-platform="ios">iPad Air <small>iOS</small></label>
+            <label class="check"><input type="radio" name="invite-label" id="invite-ipad-pro" value="iPad Pro" data-platform="ios">iPad Pro <small>iOS</small></label>
+          </fieldset>
+
+          <p class="fine" id="invite-platform" aria-live="polite">Platform: choose a device above.</p>
+
+          <button type="submit" class="primary" id="invite-submit" data-testid="invite-submit">Create invite code</button>
+        </form>
+
+        <div id="invite-result" hidden aria-live="polite">
+          <p class="fine">Invite code — one use only, never shown in server state:</p>
+          <p class="invite-code" id="invite-code" data-testid="invite-code">······</p>
+          <p class="fine" id="invite-expiry"></p>
+        </div>
+        <p class="notice error" id="invite-error" role="alert" hidden></p>
+      </section>
+
+      <!-- ── Effective policy per device ─────────────────────────── -->
+      <section class="panel" aria-labelledby="h-effective">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Per device</p>
+            <h2 id="h-effective">Effective policy</h2>
+          </div>
+        </div>
+        <label class="inline-label">Device
+          <select id="effective-device" data-testid="effective-device" data-role="effective-device"></select>
+        </label>
+        <p class="muted">The exact policy snapshot the selected paired device receives on its next
+          sync, after schedule windows and temporary exceptions are resolved at server local time
+          (<span id="effective-tz">Asia/Ho_Chi_Minh</span>). Snapshots never contain tokens.</p>
+        <div id="effective-body" hidden>
+          <dl class="status-list">
+            <div class="status-row">
+              <dt>Target revision</dt>
+              <dd><span class="pill neutral" id="effective-revision" data-testid="effective-revision">r—</span></dd>
+            </div>
+            <div class="status-row">
+              <dt>Downtime window</dt>
+              <dd id="effective-downtime">—</dd>
+            </div>
+            <div class="status-row">
+              <dt>Service rules</dt>
+              <dd id="effective-services">—</dd>
+            </div>
+            <div class="status-row">
+              <dt>Overrides</dt>
+              <dd id="effective-notes">—</dd>
+            </div>
+          </dl>
+          <div class="subsection">
+            <h3>Policy snapshot</h3>
+            <pre id="effective-json" data-testid="effective-json">{}</pre>
+          </div>
+        </div>
+        <p class="empty" id="effective-empty" hidden>No paired devices to show. Pair a device first.</p>
+        <p class="notice warning" id="effective-manage-note" role="status" hidden>Effective policy
+          requires the <code>/api/manage</code> state.</p>
+      </section>
+
+      <!-- ── Roster ──────────────────────────────────────────────── -->
+      <div class="panel wide" id="bulk-assignment" data-localized="true"></div>
+      <section class="panel wide" aria-labelledby="h-roster">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Step 2</p>
+            <h2 id="h-roster">Paired devices</h2>
+          </div>
+          <span class="pill neutral" id="roster-count" data-testid="roster-count">0 paired</span>
+        </div>
+        <p class="muted">A device is <strong>pending</strong> until it acknowledges its target
+          revision, <strong>synced</strong> once acknowledged, and stays listed as <strong>revoked</strong>
+          until paired anew with a fresh code. Use the profile selector to move a device between
+          profiles; it receives the new profile on its next sync.</p>
+
+        <div class="table-scroll">
+          <table id="roster-table" data-testid="roster-table">
+            <thead>
+              <tr>
+                <th scope="col">Device</th>
+                <th scope="col">Platform</th>
+                <th scope="col">Profile</th>
+                <th scope="col">Target</th>
+                <th scope="col">Last ACK</th>
+                <th scope="col">Status</th>
+                <th scope="col"><span class="visually-hidden">Action</span></th>
+              </tr>
+            </thead>
+            <tbody id="roster-body"></tbody>
+          </table>
+        </div>
+        <p class="empty" id="roster-empty" hidden>No paired devices yet. Create an invite code to pair a synthetic device.</p>
+        <p class="notice error" id="device-error" role="alert" hidden></p>
+        <p class="notice success" id="device-success" role="status" hidden></p>
+      </section>
+
+    </div>
+  </section>
+
+  <!-- ══ Section: Profiles ═══════════════════════════════════════ -->
+  <section class="section-panel" id="section-profiles" role="tabpanel" aria-labelledby="navtab-profiles" hidden>
+    <div class="grid">
+
+      <!-- ── Custom profile management ───────────────────────────── -->
+      <section class="panel wide" aria-labelledby="h-profile-mgmt">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Profiles</p>
+            <h2 id="h-profile-mgmt">Custom profiles</h2>
+          </div>
+          <span class="pill neutral" id="profile-count-pill" data-testid="profile-count-pill">— / 12 profiles</span>
+        </div>
+        <p class="muted">Create additional profiles by copying an existing profile’s policy settings;
+          the new profile starts at local revision r1 with an empty schedule. Publishing, restoring
+          and assigning work for custom profiles exactly like the built-ins. Names use 1–32
+          characters — ASCII letters, digits, spaces, underscores or dashes — and must be unique
+          (case-insensitive). Custom profiles can be renamed; built-in profiles cannot. There are
+          at most 12 profiles; deletion is not supported in this lab.</p>
+
+        <form id="profile-create-form" class="stack" novalidate>
+          <div class="form-grid">
+            <label>New profile name
+              <input type="text" id="profile-create-name" name="createName" maxlength="32"
+                autocomplete="off" data-testid="profile-create-name">
+              <small>1–32 characters: letters, digits, spaces, underscores or dashes.</small>
+            </label>
+            <label>Copy settings from
+              <select id="profile-create-copy" data-testid="profile-create-copy" data-role="profile-create-copy"></select>
+              <small>The copy starts at local r1 with an empty schedule.</small>
+            </label>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="primary" id="profile-create-submit" data-testid="profile-create-submit">Create profile</button>
+            <span class="fine" id="profile-create-hint" role="status"></span>
+          </div>
+        </form>
+
+        <div class="subsection" id="profile-rename-wrap" hidden>
+          <h3>Rename “<span id="rename-profile-name">—</span>”</h3>
+          <form id="profile-rename-form" class="stack" novalidate>
+            <label>New name for this profile
+              <input type="text" id="profile-rename-name" name="renameName" maxlength="32"
+                autocomplete="off" data-testid="profile-rename-name">
+              <small>Custom profiles only. Same naming rules; the name must stay unique.</small>
+            </label>
+            <div class="form-actions">
+              <button type="submit" class="secondary" id="profile-rename-submit" data-testid="profile-rename-submit">Rename profile</button>
+              <span class="fine" id="profile-rename-hint" role="status"></span>
+            </div>
+          </form>
+        </div>
+        <p class="fine" id="profile-builtin-note">Built-in profiles (Home, Study, Weekend) keep
+          their names. Select a custom profile below to rename it.</p>
+
+        <p class="notice error" id="profile-manage-error" role="alert" hidden></p>
+        <p class="notice success" id="profile-manage-success" role="status" hidden></p>
+      </section>
+
+      <!-- ── Desired settings ── -->
+      <div class="panel wide" id="configuration-tools" data-localized="true"></div>
+      <section class="panel wide" aria-labelledby="h-policy">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Step 3</p>
+            <h2 id="h-policy">Desired settings</h2>
+          </div>
+          <span class="pill neutral" id="global-version-pill" data-testid="global-version-pill">v—</span>
+        </div>
+        <p class="muted">Built-in profiles <strong>Home</strong>, <strong>Study</strong> and
+          <strong>Weekend</strong> plus any custom profiles, all beginning from the bundled r1
+          policy. Edit the selected profile, preview the result, and publish it as a new revision.
+          Publishing and restoring only affect devices assigned to that profile; assignments move a
+          single device.</p>
+
+        <div class="tabs" role="tablist" aria-label="Family profiles" id="profile-tabs" data-testid="profile-tabs"></div>
+
+        <div id="profile-panel" role="tabpanel" data-testid="profile-panel" aria-labelledby="profile-tabs">
+          <div class="profile-heading">
+            <h3 id="profile-name" data-testid="profile-name">Home</h3>
+            <span class="pill pending" id="profile-revision-pill" data-testid="profile-revision">r—</span>
+            <span class="pill neutral" id="profile-kind-pill" data-testid="profile-kind-pill" hidden>built-in</span>
+            <span class="fine" id="profile-devices-note" aria-live="polite"></span>
+          </div>
+
+          <div class="notice warning" id="policy-notice" role="alert" hidden>
+            <p id="policy-notice-text"></p>
+            <button type="button" class="secondary" id="adopt-server" data-testid="adopt-server">Load server settings into the form</button>
+          </div>
+
+          <div class="profile-grid">
+            <div class="profile-editor">
+              <form id="publish-form" class="stack" data-testid="publish-form" novalidate>
+                <div class="form-grid">
+                  <label>Downtime start hour
+                    <select id="start-hour" name="startHour" data-testid="start-hour"></select>
+                    <small>Hour of day (0–23) when the downtime window begins.</small>
+                  </label>
+                  <label>Downtime end hour
+                    <select id="end-hour" name="endHour" data-testid="end-hour"></select>
+                    <small>Hour of day (0–23) when the window ends. May fall on the next day.</small>
+                  </label>
+                </div>
+                <p class="fine" id="window-preview" aria-live="polite"></p>
+
+                <label class="check">
+                  <input type="checkbox" id="downtime-enabled" data-testid="downtime-enabled">
+                  Enable the downtime window (all services pause during it)
+                </label>
+
+                <fieldset class="choice-set" id="service-rules" data-testid="service-rules">
+                  <legend>Per-service rules</legend>
+                  <div class="svc-row"><span class="svc-name" id="svc-label-facebook">Facebook</span>
+                    <span class="svc-opts" role="radiogroup" aria-labelledby="svc-label-facebook">
+                      <label class="check"><input type="radio" name="rule-facebook" value="allow" id="rule-facebook-allow">Allow</label>
+                      <label class="check"><input type="radio" name="rule-facebook" value="limit" id="rule-facebook-limit">Limit</label>
+                      <label class="check"><input type="radio" name="rule-facebook" value="block" id="rule-facebook-block">Block</label>
+                    </span>
+                  </div>
+                  <div class="svc-row"><span class="svc-name" id="svc-label-instagram">Instagram</span>
+                    <span class="svc-opts" role="radiogroup" aria-labelledby="svc-label-instagram">
+                      <label class="check"><input type="radio" name="rule-instagram" value="allow" id="rule-instagram-allow">Allow</label>
+                      <label class="check"><input type="radio" name="rule-instagram" value="limit" id="rule-instagram-limit">Limit</label>
+                      <label class="check"><input type="radio" name="rule-instagram" value="block" id="rule-instagram-block">Block</label>
+                    </span>
+                  </div>
+                  <div class="svc-row"><span class="svc-name" id="svc-label-youtube">YouTube</span>
+                    <span class="svc-opts" role="radiogroup" aria-labelledby="svc-label-youtube">
+                      <label class="check"><input type="radio" name="rule-youtube" value="allow" id="rule-youtube-allow">Allow</label>
+                      <label class="check"><input type="radio" name="rule-youtube" value="limit" id="rule-youtube-limit">Limit</label>
+                      <label class="check"><input type="radio" name="rule-youtube" value="block" id="rule-youtube-block">Block</label>
+                    </span>
+                  </div>
+                  <div class="svc-row"><span class="svc-name" id="svc-label-zalo">Zalo</span>
+                    <span class="svc-opts" role="radiogroup" aria-labelledby="svc-label-zalo">
+                      <label class="check"><input type="radio" name="rule-zalo" value="allow" id="rule-zalo-allow">Allow</label>
+                      <label class="check"><input type="radio" name="rule-zalo" value="limit" id="rule-zalo-limit">Limit</label>
+                      <label class="check"><input type="radio" name="rule-zalo" value="block" id="rule-zalo-block">Block</label>
+                    </span>
+                  </div>
+                  <div class="svc-row"><span class="svc-name" id="svc-label-tiktok">TikTok</span>
+                    <span class="svc-opts" role="radiogroup" aria-labelledby="svc-label-tiktok">
+                      <label class="check"><input type="radio" name="rule-tiktok" value="allow" id="rule-tiktok-allow">Allow</label>
+                      <label class="check"><input type="radio" name="rule-tiktok" value="limit" id="rule-tiktok-limit">Limit</label>
+                      <label class="check"><input type="radio" name="rule-tiktok" value="block" id="rule-tiktok-block">Block</label>
+                    </span>
+                  </div>
+                </fieldset>
+
+                <div class="form-actions">
+                  <button type="submit" class="primary" id="publish-submit" data-testid="publish-submit">Publish new revision</button>
+                  <button type="button" class="secondary" id="draft-reset" data-testid="draft-reset">Discard draft</button>
+                  <span class="fine" id="draft-indicator" role="status"></span>
+                </div>
+
+                <p class="notice error" id="publish-error" role="alert" hidden></p>
+                <p class="notice success" id="publish-success" role="status" hidden></p>
+                <p class="fine" id="publish-hint"></p>
+              </form>
+
+              <div class="subsection">
+                <h3>Draft preview</h3>
+                <p class="fine">Live preview of exactly what publishing would store (schema
+                  <code>kidfw.lab/1</code>). The payload revision equals the base revision the draft
+                  was built from, so stale drafts cannot silently overwrite newer server state.</p>
+                <pre id="policy-preview" data-testid="policy-preview">{}</pre>
+                <p class="fine" id="preview-base"></p>
+              </div>
+            </div>
+
+            <div class="profile-history">
+              <h3>Version history</h3>
+              <p class="fine" id="history-hint">Every revision of the selected profile, newest first.
+                Restoring any historical revision stores its settings as a new revision — nothing is
+                ever downgraded, and a restore only touches devices assigned to this profile.</p>
+              <div id="policy-compare" data-localized="true" tabindex="-1"></div>
+              <div id="restore-review" class="notice warning" data-localized="true" hidden>
+                <p id="restore-review-text"></p>
+                <button id="restore-apply" class="primary" type="button"><span class="en10">Confirm restore</span><span class="vi10">Xác nhận khôi phục</span></button>
+                <button id="restore-cancel" class="secondary" type="button"><span class="en10">Cancel</span><span class="vi10">Hủy</span></button>
+              </div>
+              <ul class="history-list" id="history-list" data-testid="history-list"></ul>
+              <p class="empty" id="history-empty" hidden>No history yet.</p>
+              <p class="notice success" id="history-result" role="status" hidden></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </section>
+
+  <!-- ══ Section: Schedules ══════════════════════════════════════ -->
+  <section class="section-panel" id="section-schedules" role="tabpanel" aria-labelledby="navtab-schedules" hidden>
+    <section class="panel wide" aria-labelledby="h-schedules">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Scheduling</p>
+          <h2 id="h-schedules">Schedule windows</h2>
+        </div>
+        <span class="pill neutral" id="schedule-meta" data-testid="schedule-meta">0 windows · 0 holidays</span>
+      </div>
+      <p class="muted">Optional time windows per profile — scheduling is off until at least one
+        window is saved. Precedence when a window matches: <strong>unexpired exception → holiday →
+        bedtime → study → weekend → base policy</strong>; at equal precedence the later window wins
+        per service, and services no window matches keep the base rule. A matched window or an
+        active exception suppresses the generic bedtime for that device (the delivered policy shows
+        downtime disabled while keeping the base hours). Windows are resolved at server local time
+        (<span id="schedule-tz">Asia/Ho_Chi_Minh</span>), start-inclusive and end-exclusive; an
+        overnight window belongs to the previous local day after midnight.</p>
+
+      <div class="schedule-controls">
+        <label class="inline-label">Schedule for profile
+          <select id="schedule-profile" data-testid="schedule-profile" data-role="schedule-profile"></select>
+        </label>
+      </div>
+
+      <div class="notice warning" id="schedule-notice" role="alert" hidden>
+        <p id="schedule-notice-text"></p>
+        <button type="button" class="secondary" id="schedule-adopt" data-testid="schedule-adopt">Load server schedule into the form</button>
+      </div>
+
+      <div id="weekly-planner" data-localized="true"></div>
+        <div id="schedule-windows" class="window-list" data-testid="schedule-windows"></div>
+      <p class="empty" id="schedule-windows-empty" hidden>No windows — this profile follows its
+        base policy at all times.</p>
+
+      <div class="form-actions">
+        <button type="button" class="secondary" id="schedule-add-window" data-testid="schedule-add-window">Add window</button>
+        <span class="fine" id="schedule-add-hint"></span>
+      </div>
+
+      <div class="subsection">
+        <h3>Holiday dates</h3>
+        <p class="fine">Unique calendar dates (YYYY-MM-DD, at most 60) on which <strong>holiday</strong>
+          windows may start. Holiday windows only apply on dates listed here.</p>
+        <div id="schedule-holidays" class="holiday-list" data-testid="schedule-holidays"></div>
+        <p class="empty" id="schedule-holidays-empty" hidden>No holiday dates listed.</p>
+        <div class="form-actions">
+          <button type="button" class="secondary" id="schedule-holiday-add" data-testid="schedule-holiday-add">Add holiday date</button>
+          <span class="fine" id="schedule-holiday-hint"></span>
+        </div>
+      </div>
+
+      <div class="form-actions subsection">
+        <button type="button" class="primary" id="schedule-save" data-testid="schedule-save">Save schedule</button>
+        <button type="button" class="secondary" id="schedule-discard" data-testid="schedule-discard">Discard changes</button>
+        <span class="fine" id="schedule-draft-indicator" role="status"></span>
+      </div>
+
+      <p class="notice error" id="schedule-error" role="alert" hidden></p>
+      <p class="notice success" id="schedule-success" role="status" hidden></p>
+      <p class="fine" id="schedule-hint"></p>
+      <p class="notice warning" id="schedule-manage-note" role="status" hidden>Schedule editing
+        requires the <code>/api/manage</code> state.</p>
+    </section>
+  </section>
+
+  <!-- ══ Section: Exceptions ═════════════════════════════════════ -->
+  <section class="section-panel" id="section-exceptions" role="tabpanel" aria-labelledby="navtab-exceptions" hidden>
+    <div class="grid">
+
+      <section class="panel" aria-labelledby="h-exception-grant">
+        <p class="eyebrow">Temporary allow</p>
+        <h2 id="h-exception-grant">Grant an exception</h2>
+        <p class="muted">Temporarily allows <strong>one service</strong> on <strong>one paired
+          device</strong> until the chosen expiry, overriding schedule windows and the base policy.
+          Granting again for the same device and service replaces the existing exception. Exceptions
+          close automatically on expiry, revocation or unpairing and are never inherited on
+          re-pairing.</p>
+
+        <form id="exception-form" class="stack" novalidate>
+          <label>Device
+            <select id="exception-label" data-testid="exception-label" data-role="exception-label"></select>
+          </label>
+          <label>Service
+            <select id="exception-service" data-testid="exception-service" data-role="exception-service">
+              <option value="facebook">Facebook</option>
+              <option value="youtube">YouTube</option>
+              <option value="instagram">Instagram</option>
+              <option value="zalo">Zalo</option>
+              <option value="tiktok">TikTok</option>
+            </select>
+          </label>
+          <label>Duration (minutes)
+            <input type="number" id="exception-minutes" name="minutes" min="1" max="120" step="1"
+              value="15" data-testid="exception-minutes">
+            <small>Whole minutes, 1–120.</small>
+          </label>
+          <p class="fine" id="exception-replace-note" role="status" hidden></p>
+          <div class="form-actions">
+            <button type="submit" class="primary" id="exception-submit" data-testid="exception-submit">Grant temporary allow</button>
+          </div>
+          <p class="notice error" id="exception-error" role="alert" hidden></p>
+          <p class="notice success" id="exception-success" role="status" hidden></p>
+        </form>
+        <p class="notice warning" id="exception-manage-note" role="status" hidden>Exceptions require
+          the <code>/api/manage</code> state.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="h-exception-active">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Active now</p>
+            <h2 id="h-exception-active">Active exceptions</h2>
+          </div>
+          <span class="pill neutral" id="exception-count" data-testid="exception-count">0 active</span>
+        </div>
+        <p class="muted">Only active exceptions are listed; expired, revoked and unpaired ones drop
+          off automatically.</p>
+        <ul class="record-list" id="exception-list" data-testid="exception-list"></ul>
+        <p class="empty" id="exception-empty" hidden>No active exceptions.</p>
+      </section>
+
+    </div>
+  </section>
+
+  <!-- ══ Section: Requests ═══════════════════════════════════════ -->
+  <section class="section-panel" id="section-requests" role="tabpanel" aria-labelledby="navtab-requests" hidden>
+    <section class="panel wide" aria-labelledby="h-requests">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">From devices</p>
+          <h2 id="h-requests">Access requests</h2>
+        </div>
+        <span class="pill neutral" id="request-count" data-testid="request-count">0 pending</span>
+      </div>
+      <p class="muted">Paired devices send requests for a short single-service allowance.
+        <strong>Approving</strong> grants a temporary allow (it appears under Exceptions until it
+        expires); <strong>denying</strong> leaves policy unchanged. Only pending requests can be
+        decided; pending requests are cancelled automatically if the device is unpaired or revoked.</p>
+
+      <ul class="record-list" id="request-list" data-testid="request-list"></ul>
+      <p class="empty" id="request-empty" hidden>No requests yet.</p>
+      <p class="notice error" id="request-error" role="alert" hidden></p>
+      <p class="notice success" id="request-success" role="status" hidden></p>
+      <p class="notice warning" id="request-manage-note" role="status" hidden>Request decisions
+        require the <code>/api/manage</code> state.</p>
+    </section>
+  </section>
+
+  <!-- ══ Section: Audit ══════════════════════════════════════════ -->
+  <section class="section-panel" id="section-audit" role="tabpanel" aria-labelledby="navtab-audit" hidden>
+    <section class="panel wide" aria-labelledby="h-audit">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">History</p>
+          <h2 id="h-audit">Audit history</h2>
+        </div>
+        <span class="pill neutral" id="audit-count" data-testid="audit-count">0 entries</span>
+      </div>
+      <p class="muted">Newest first. Records publish, restore, assign, create, rename, schedule
+        changes, pairing, unpairing, revocation, exception add/cancel/expiry, requests, approvals and
+        denials. No tokens, no raw codes, no ordinary sample selections and no per-sync telemetry.</p>
+
+      <label class="inline-label">Filter entries
+        <input type="search" id="audit-filter" data-testid="audit-filter" autocomplete="off"
+          placeholder="Type to filter by device, profile, action or detail">
+      </label>
+
+      <ul class="record-list" id="audit-list" data-testid="audit-list"></ul>
+      <p class="empty" id="audit-empty" hidden>No audit entries yet.</p>
+      <p class="notice warning" id="audit-manage-note" role="status" hidden>Audit history requires
+        the <code>/api/manage</code> state.</p>
+    </section>
+  </section>
+
+  <footer class="page-footer">
+    <span>Kid Firewall · Family Console companion · synthetic lab</span>
+    <span>No real devices, no real enforcement, no monitoring, synthetic state only.</span>
+  </footer>
+</main>
+</body>
+</html>

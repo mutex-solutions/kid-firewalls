@@ -1,0 +1,23 @@
+// kidfw offline lab · org.kidfw.lab · settings
+// Version pins live in build.gradle / app/build.gradle. Offline policy:
+// repositories are declared for cache resolution only; the prepared build
+// machine must run Gradle with --offline (see BUILD_NOTES.md).
+
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode = RepositoriesMode.FAIL_ON_PROJECT_REPOS
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.name = 'kidfw-lab'
+include ':app'

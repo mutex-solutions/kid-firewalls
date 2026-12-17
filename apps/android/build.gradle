@@ -1,0 +1,7 @@
+// kidfw offline lab · org.kidfw.lab · root build script
+// Android Gradle Plugin pinned here; required Gradle: 8.9 (see BUILD_NOTES.md).
+// No custom tasks, no signing, no network access performed by the build.
+
+plugins {
+    id 'com.android.application' version '8.7.3' apply false
+}

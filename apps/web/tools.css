@@ -1,0 +1,146 @@
+@charset "UTF-8";
+/* Tools panels: policy simulator, bulk device assignment, configuration
+   export/restore. Scoped to .tools-* wrappers; relies on palette tokens from
+   console.css. Responsive down to narrow mobile widths. */
+
+#lab-simulator,
+#bulk-assignment,
+#configuration-tools,
+.tools-sim,
+.tools-bulk,
+.tools-config { min-width: 0; }
+
+.tools-heading { margin-bottom: .55rem; }
+.tools-heading h2 { margin-bottom: 0; }
+.tools-sim > .muted,
+.tools-bulk > .muted,
+.tools-config > .muted { margin-bottom: 1rem; }
+
+/* ── Forms & fields ── */
+.tools-form { display: flex; flex-direction: column; gap: .95rem; align-items: stretch; margin-top: .9rem; width: 100%; }
+.tools-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: .85rem; width: 100%; align-items: start;
+}
+.tools-field { display: flex; flex-direction: column; min-width: 0; }
+.tools-field > label { font-size: .86rem; font-weight: 550; }
+.tools-field > select,
+.tools-field > input { margin-top: .35rem; }
+.tools-field > small { margin-top: .35rem; }
+.tools-check { display: inline-flex; align-items: center; gap: .55rem; font-weight: 500; margin: 0; }
+.tools-signal-field .tools-check { min-height: 2.4rem; }
+.tools-signal-field small { margin-top: .1rem; }
+.tools-hint { margin: 0; }
+.tools-actions { align-items: center; gap: .7rem; }
+.tools-status { margin: .1rem 0 0; min-height: 1.2em; }
+.tools-notice { margin: .85rem 0 0; padding: .75rem .9rem; font-size: .85rem; }
+.tools-empty { margin: .6rem 0 0; padding: .9rem; }
+
+/* ── Simulator result ── */
+.tools-result {
+  border: 1px solid var(--line, #dce5df); border-radius: 10px; background: #f7faf7;
+  padding: 1rem 1.1rem; margin-top: 1.2rem; min-width: 0;
+}
+.tools-result h3 { margin-bottom: .45rem; }
+.tools-summary {
+  font-size: .88rem; margin: 0 0 .7rem; overflow-wrap: anywhere;
+  color: var(--ink, #183231); font-weight: 550;
+}
+.tools-dl { margin: 0; }
+.tools-dl dd { overflow-wrap: anywhere; }
+.tools-explanation {
+  border-top: 1px dashed var(--line, #dce5df); margin-top: .85rem; padding-top: .8rem;
+}
+.tools-explanation h4 { margin: 0 0 .45rem; font-size: .82rem; color: var(--muted, #657875); }
+.tools-explanation-text {
+  margin: 0 0 .4rem; padding: .6rem .75rem; background: #eef4f0;
+  border-left: 3px solid var(--teal, #157965); border-radius: 6px;
+  font-size: .86rem; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+
+/* ── Bulk assignment ── */
+.tools-fieldset {
+  border: 1px solid var(--line, #dce5df); border-radius: 8px;
+  padding: .9rem 1rem; margin: 0; min-width: 0; background: #fbfdfb;
+}
+.tools-fieldset legend {
+  font-size: .82rem; font-weight: 550; color: var(--muted, #657875); padding: 0 .4rem;
+}
+.tools-fieldset:disabled { opacity: .72; }
+.tools-device-list {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: .55rem; margin-top: .45rem;
+}
+.tools-device-item {
+  display: flex; align-items: flex-start; gap: .6rem; margin: 0;
+  border: 1px solid #d5e0d7; border-radius: 8px; padding: .6rem .7rem;
+  background: #fff; cursor: pointer; min-width: 0; font-weight: 500;
+}
+.tools-device-item:hover { border-color: #a9c8b5; }
+.tools-device-item:focus-within { outline: 3px solid #4ba58f; outline-offset: 2px; }
+.tools-device-item input { margin-top: .18rem; flex: none; }
+.tools-device-text { display: flex; flex-direction: column; min-width: 0; gap: .1rem; }
+.tools-device-name { font-weight: 650; font-size: .88rem; overflow-wrap: anywhere; }
+.tools-device-meta { font-size: .74rem; }
+.tools-bulk-profile { max-width: 360px; }
+
+/* ── Configuration export & restore ── */
+.tools-config-grid {
+  display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  gap: 1.1rem; align-items: start; margin-top: 1rem;
+}
+.tools-config-card {
+  border: 1px solid var(--line, #dce5df); border-radius: 9px; background: #fbfdfb;
+  padding: .95rem 1rem; min-width: 0;
+}
+.tools-config-card h3 { margin-bottom: .5rem; }
+.tools-config-card .form-actions { margin-top: .8rem; }
+.tools-rules-box {
+  background: #f2f6f2; border: 1px solid #e1ebe2; border-radius: 8px;
+  padding: .7rem .8rem; margin: .75rem 0;
+}
+.tools-rules-box h4 { margin: 0 0 .4rem; font-size: .8rem; color: var(--ink, #183231); }
+.tools-rules { margin: 0; padding-left: 1.15rem; font-size: .79rem; line-height: 1.55; color: var(--muted, #657875); }
+.tools-rules li { margin-bottom: .28rem; overflow-wrap: anywhere; }
+.tools-rules li:last-child { margin-bottom: 0; }
+.tools-file-field > input[type="file"] { padding: .5rem .55rem; font-size: .84rem; background: #fff; }
+.tools-preview {
+  border: 1px dashed #aec9b4; border-radius: 9px; background: #f4faf3;
+  padding: .75rem .85rem; margin-top: .9rem; min-width: 0;
+}
+.tools-preview h4 { margin: .45rem 0 .35rem; font-size: .82rem; }
+.tools-preview-meta { margin: 0; overflow-wrap: anywhere; }
+.tools-preview-names { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .3rem; }
+.tools-preview-names li {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem;
+  border-top: 1px solid #e0ebe1; padding-top: .3rem; min-width: 0;
+}
+.tools-preview-names li:first-child { border-top: 0; padding-top: 0; }
+.tools-preview-names strong { font-size: .86rem; overflow-wrap: anywhere; }
+.tools-preview-names small { font-size: .73rem; overflow-wrap: anywhere; }
+.tools-preview-state { font-size: .78rem; margin: .5rem 0 0; color: var(--muted, #657875); overflow-wrap: anywhere; }
+.tools-preview-state.error { color: var(--red, #a93834); font-weight: 550; }
+.tools-confirm {
+  display: flex; align-items: flex-start; gap: .6rem; margin: 1rem 0 0;
+  font-size: .86rem; line-height: 1.5; font-weight: 500;
+}
+.tools-confirm input { margin-top: .2rem; flex: none; }
+.tools-confirm span { flex: 1; min-width: 0; }
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .tools-config-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  .tools-grid { grid-template-columns: 1fr; }
+  .tools-device-list { grid-template-columns: 1fr; }
+  .tools-bulk-profile { max-width: none; }
+  .tools-result { padding: .85rem .8rem; }
+  .tools-config-card { padding: .85rem .8rem; }
+  .tools-actions button { width: 100%; }
+}
+@media (max-width: 400px) {
+  .tools-fieldset { padding: .75rem .65rem; }
+  .tools-heading h2 { font-size: 1.08rem; }
+  .tools-preview-names li { flex-direction: column; gap: .05rem; }
+}

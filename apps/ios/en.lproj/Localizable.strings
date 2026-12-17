@@ -1,0 +1,185 @@
+/* KidFirewall offline lab - English (en) strings.
+   Keys must match the L10n keys used in KidFirewallLabApp.swift; parity is
+   checked both ways. ASCII only.
+   The Family Console status texts (the Synced line and Pairing revoked) are
+   assembled in KidFirewallLabApp.swift, not here, because this file stays
+   ASCII-only.
+   Every key below has a matching natural Vietnamese literal in the
+   FamilyR9Vietnamese dictionary in KidFirewallLabApp.swift; this English
+   file stays ASCII-only. */
+
+"app.name" = "KidFirewall Lab";
+"app.tagline" = "Lab preview for the family policy engine";
+
+"badge.lab" = "SYNTHETIC LAB";
+"badge.synthetic" = "synthetic data only";
+
+"consent.what.title" = "What this preview is";
+"consent.point.offline" = "This is a laboratory preview. Policy previewing and decisions run on this device; the optional Family Console talks only to the synthetic lab server at this device's loopback address (127.0.0.1).";
+"consent.point.bundled" = "It reads one bundled, synthetic family-policy.json fixture provided by the lab.";
+"consent.point.noNetwork" = "Apart from the optional Family Console, it never connects to a network, an account or a server. At this device's loopback endpoint only, the Family Console sends only the pairing code, the platform, policy sync/ack and - when you press it - the chosen service with the fixed 15-minute request. No tracking or activity monitoring.";
+"consent.point.noBlocking" = "It does not block, filter, monitor or manage anything on this device.";
+"consent.point.noData" = "It asks for no personal data: only lab pickers, a slider, the explicit lab switches and an optional six-digit lab code.";
+
+"consent.child.title" = "Child consent (lab demonstration)";
+"consent.child.body" = "Before entering, a parent or guardian confirms this is a lab demonstration with made-up data. Nothing is stored on disk on this device, and the optional lab pairing talks only to the synthetic lab endpoint at this device's loopback address.";
+"consent.checkbox" = "I understand this is an offline lab demonstration with made-up data. Nothing is stored on this device, and the optional lab pairing talks only to the lab loopback server.";
+"consent.checkbox.hint" = "The confirmation starts unticked. Tick it explicitly to continue.";
+"consent.enter" = "Enter the lab";
+"consent.transparency" = "Read the lab transparency notes";
+
+"transparency.title" = "Lab transparency";
+"transparency.intro" = "What is real and what is simulated in this preview:";
+"transparency.close" = "Close";
+"transparency.real.title" = "Real in this preview";
+"transparency.real.1" = "The policy engine is the real evaluation engine: it parses the bundled fixture strictly and returns the exact policy outcomes.";
+"transparency.real.2" = "The bundled fixture is synthetic: made-up data for testing, never a real family policy.";
+"transparency.real.3" = "Your selections and the result update live on this device only, and disappear when the app closes.";
+"transparency.real.4" = "The result strings (allowed, limited, unavailable, blocked, paused) come straight from the engine, shown next to the plain-language reason.";
+"transparency.real.5" = "The Family Console is optional lab plumbing: Pair, Sync now, Request 15 minutes and Unpair are explicit buttons. They talk only to the synthetic lab server at this device's loopback address, sending the pairing code, the platform, policy sync/ack and - only when you press the request button - the chosen service with the fixed 15-minute request. The server may retain synthetic assignments, requests, decisions, last sync and audit in SQLite. There is no activity monitoring.";
+"transparency.real.6" = "The Auto-sync while open switch is opt-in: while it is on, the paired device refreshes from the lab server every 5 seconds while the app is open and active, and refreshing stops when the app leaves the foreground or pairing ends. No request happens without this switch or a button press.";
+"transparency.sim.title" = "Simulated in this preview";
+"transparency.sim.1" = "No real blocking, filtering, monitoring or device management happens anywhere.";
+"transparency.sim.2" = "No signal is measured. The mock signal switch is an artificial lab input and is off unless you switch it on.";
+"transparency.sim.3" = "The service names (facebook, instagram, youtube, zalo, tiktok) are fixed lab identifiers, not connected apps.";
+"transparency.sim.4" = "Nothing is collected or stored on this device. The only network use is the optional Family Console, which talks only to the synthetic lab server on this device's loopback address.";
+"transparency.not.managed" = "This preview does not manage, monitor or block this device. A shipped product would show a managed-device transparency screen instead.";
+
+"home.reset" = "Reset";
+"home.footer" = "Lab session only: everything is in-memory and disappears with the app. Reset clears the session and any lab pairing, then returns to the consent screen.";
+
+"policy.title" = "Bundled lab policy";
+"policy.schema" = "Schema";
+"policy.revision" = "Revision";
+"policy.bedtime.window" = "Bedtime window";
+"policy.bedtime.state" = "Bedtime";
+"policy.bedtime.on" = "On";
+"policy.bedtime.off" = "Off";
+"policy.services" = "Service rules";
+"policy.rule.allow" = "Allow";
+"policy.rule.limit" = "Limit";
+"policy.rule.block" = "Block";
+"policy.error.title" = "Policy file problem";
+"policy.error.body" = "The bundled family-policy.json could not be used. Nothing was changed; try again once the file is fixed:";
+"policy.error.missing" = "family-policy.json was not found in the app bundle.";
+"policy.retry" = "Try again";
+
+"inputs.title" = "Sample inputs";
+"inputs.service" = "Service";
+"inputs.kind" = "Content type";
+"inputs.hour" = "Sample hour";
+"inputs.service.choose" = "Choose a service";
+"inputs.kind.choose" = "Choose a content type";
+"inputs.signal" = "Mock signal (synthetic)";
+"inputs.signal.caption" = "Artificial lab switch. It never represents a real measurement and stays off unless you turn it on.";
+"inputs.bedtime.hint" = "This hour is inside the policy bedtime window, so the engine pauses every service.";
+
+"kind.short" = "Short video";
+"kind.ordinary" = "Ordinary page";
+"kind.chat" = "Chat";
+"kind.call" = "Call";
+
+"result.title" = "Preview result";
+"result.placeholder" = "No result yet";
+"result.placeholder.detail" = "Choose a service and a content type above, then adjust the hour and the mock signal to see the local preview.";
+"result.engine" = "Engine result";
+"result.used" = "Inputs used";
+"result.unknown.title" = "Unexpected result";
+"result.unknown.detail" = "The engine returned an outcome outside the expected policy outcomes. This should not happen in the lab.";
+"result.next.title" = "What to do next";
+"result.unknown.next" = "Try choosing the sample again. If it still fails, press Reset to restart the lab.";
+
+"outcome.allowed.title" = "Allowed";
+"outcome.allowed.detail" = "The current policy places no restriction on this sample, so it would stay allowed.";
+"outcome.allowed.next" = "You're all set for this sample. Pick another service, content type or hour to preview a different result.";
+"outcome.limited.title" = "Limited";
+"outcome.limited.detail" = "The policy marks this service as 'limit', the sample is short content and the mock signal is on, so the engine would limit it.";
+"outcome.limited.next" = "Short videos are limited in this preview. Turn off the mock signal or choose another content type to see what changes.";
+"outcome.unavailable.title" = "Limit unavailable";
+"outcome.unavailable.detail" = "The policy marks this service as 'limit', but no signal is present, so the engine cannot apply any restriction to short videos: the content itself is not blocked, and the short-video limit is simply unavailable without a signal.";
+"outcome.unavailable.next" = "The short-video limit needs the mock signal. Turn on 'Mock signal (synthetic)' to preview the limit, or choose another content type.";
+"outcome.blocked.title" = "Blocked";
+"outcome.blocked.detail" = "The current policy marks this service as 'block', so the engine would block it.";
+"outcome.blocked.next" = "This service is blocked in the policy preview. Pick another service or hour to keep exploring the lab.";
+"outcome.paused.title" = "Paused";
+"outcome.paused.detail" = "Bedtime is switched on in this policy and the sample hour is inside the bedtime window, so the engine pauses every service during that window.";
+"outcome.paused.next" = "Bedtime is on in this preview. Move the sample hour outside the bedtime window to preview a daytime result.";
+
+"summary.service" = "Service";
+"summary.kind" = "Content";
+"summary.hour" = "Hour";
+"summary.signal" = "Mock signal";
+"signal.on" = "on (synthetic)";
+"signal.off" = "off";
+
+/* Family Console: optional loopback-only lab pairing. Status texts are
+   built in code; the keys below are the surrounding chrome and notices. */
+
+"family.console.title" = "Family Console";
+"family.policy.title" = "Family Console policy";
+"family.console.caption" = "Optional lab pairing with the synthetic family console. Requests go only to the loopback lab endpoint 127.0.0.1 on this device: when you press a button, or every 5 seconds while Auto-sync while open is switched on and the app is open and active. The pairing code and the policy travel that way; no pairing data is stored on this device.";
+"family.code.placeholder" = "Six-digit lab code";
+"family.pair" = "Pair";
+"family.sync" = "Sync now";
+"family.unpair" = "Unpair";
+"family.status.unpaired" = "Not paired";
+"family.status.paired" = "Paired";
+"family.status.synced.prefix" = "Synced";
+"family.status.revoked" = "Pairing revoked";
+"family.status.pairing" = "Pairing with the lab server...";
+"family.sync.working" = "Syncing with the lab server...";
+"family.sync.ok" = "Current policy downloaded and acknowledged.";
+"family.sync.failed" = "Sync failed";
+"family.sync.stale.shown" = "Showing the last validated policy; it may be stale.";
+"family.sync.invalid.policy" = "The server policy was invalid and was not applied.";
+"family.sync.conflict" = "The server revision changed during sync. Press Sync now to retry.";
+"family.ack.retry" = "Acknowledgement did not complete. Press Sync now to retry.";
+"family.pair.failed" = "Pairing failed";
+"family.pair.invalid.policy" = "The server policy was invalid and was not applied.";
+"family.revoked.detail" = "The console revoked this pairing. The bundled policy is back; pair again with a new code.";
+"family.unpair.local" = "Unpaired on this device.";
+"family.unpair.server.ok" = "The lab server revoked this pairing.";
+"family.unpair.server.offline" = "The lab server may not have received the unpair; revoke it from the console if needed.";
+
+/* Family Console: opt-in auto-sync while open, the last-sync line and
+   the visible Offline notice. The exact status texts (the Synced
+   line and Pairing revoked) stay assembled in KidFirewallLabApp.swift. */
+
+"family.auto" = "Auto-sync while open";
+"family.auto.caption" = "While on, this paired device refreshes its policy from the lab server every 5 seconds, but only while the app is open and active. Refreshing stops when you switch it off, when the app leaves the foreground, or when pairing ends. No background refresh happens, and nothing is stored on this device.";
+"family.lastSync.label" = "Last sync:";
+"family.lastSync.never" = "Last sync: Never";
+"family.sync.offline" = "Offline";
+
+/* Family Console: the deliberate paired request. The button asks the
+   lab console for a fixed 15-minute temporary allowance for the service
+   selected in Sample inputs. It fires only from an explicit button press;
+   the success line is an accurate historical receipt: it starts with the
+   exact "Request sent", names the requested service and states that the
+   console decides and a sync applies any approval. */
+
+"family.request.title" = "Request 15 minutes";
+"family.request.hint" = "Choose a service in Sample inputs to enable the request; every request is fixed at 15 minutes.";
+"family.request.ready" = "Ready to request 15 minutes for";
+"family.request.working" = "Sending the request to the lab server...";
+"family.request.sent" = "Request sent";
+"family.request.sent.for" = "for";
+"family.request.sent.receipt" = "Check the console for the decision. Sync to apply any approval.";
+"family.request.duplicate" = "A request for this service is already pending in the lab console.";
+"family.request.failed" = "The request could not be sent.";
+"family.request.invalid" = "The lab response was not a valid request result, so the request state is unknown.";
+
+/* Family Console: the compact console decision for the selected service,
+   fetched inside the existing deliberate sync cycles. Approved / Pending /
+   Denied / Ended plus the Remaining mm:ss countdown line and the stale +
+   sync hint. English is the default; Vietnamese literals for these keys
+   live in KidFirewallLabApp.swift because this file stays ASCII-only, and
+   the device's first preferred language (Locale.preferredLanguages.first)
+   selects the language. */
+
+"family.decision.approved" = "Approved";
+"family.decision.pending" = "Pending";
+"family.decision.denied" = "Denied";
+"family.decision.ended" = "Ended";
+"family.remaining.label" = "Remaining";
+"family.status.stale.hint" = "Status may be stale. Sync now to refresh it.";

@@ -1,0 +1,14 @@
+{
+  "schema": "kidfw.lab/1",
+  "revision": 1,
+  "startHour": 21,
+  "endHour": 7,
+  "downtimeEnabled": true,
+  "services": {
+    "facebook": "limit",
+    "instagram": "allow",
+    "youtube": "limit",
+    "zalo": "allow",
+    "tiktok": "allow"
+  }
+}

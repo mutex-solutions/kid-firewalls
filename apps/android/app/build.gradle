@@ -1,0 +1,47 @@
+// kidfw offline lab · app module
+// Main sources use the plain Android framework only (zero third-party
+// runtime dependencies). The instrumentation dependencies below are pinned
+// for the prepared offline Gradle cache and are androidTest-only.
+
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'org.kidfw.lab'
+    compileSdk 35
+    // Explicitly pinned to match the prepared toolchain check (the
+    // build-android.sh requires build-tools/35.0.0); the AGP default is
+    // not assumed.
+    buildToolsVersion '35.0.0'
+
+    defaultConfig {
+        applicationId 'org.kidfw.lab'
+        minSdk 29
+        targetSdk 35
+        versionCode 11
+        versionName '11.0.0'
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+    }
+
+    buildTypes {
+        release {
+            // Lab review only: never signed, never published, no minify.
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // androidTest only · pinned set for the offline cache (BUILD_NOTES.md).
+    // androidx.test.platform.app.InstrumentationRegistry is provided by :monitor.
+    androidTestImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+    androidTestImplementation 'androidx.test:runner:1.6.2'
+    androidTestImplementation 'androidx.test:monitor:1.7.1'
+}

@@ -1,0 +1,8 @@
+{
+  "version": "11.0.0",
+  "build": 11,
+  "admin_port": 18745,
+  "device_port": 18744,
+  "timezone": "Asia/Ho_Chi_Minh",
+  "policy_schema": "kidfw.lab/1"
+}

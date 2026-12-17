@@ -1,0 +1,68 @@
+@charset "UTF-8";
+/* Family Console — weekly planner (planner.css). console.css vocabulary;
+   scoped under #weekly-planner; no external resources. Desktop: vertical day
+   tracks + hour gutter. Mobile (<720px): horizontal track per day + ruler. */
+
+#weekly-planner {
+  --track-h: 300px; --head-h: 2.1rem; --dayw: 3.4rem;
+  border: 1px solid var(--line, #dce5df); border-radius: 10px; background: #fff;
+  padding: 1.1rem 1.2rem 1.2rem; margin: 0 0 1.3rem;
+}
+#weekly-planner .planner-head { display: flex; align-items: center; justify-content: space-between; gap: .8rem; flex-wrap: wrap; }
+#weekly-planner h3 { margin: 0; font-size: 1.02rem; letter-spacing: -.02em; }
+#weekly-planner .planner-hint { margin: .45rem 0 0; }
+#weekly-planner .planner-note { margin: .8rem 0 0; }
+#weekly-planner .planner-bar { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; margin-top: .9rem; }
+#weekly-planner .planner-tpl-hint { margin: .5rem 0 0; }
+#weekly-planner .planner-templates { display: flex; align-items: center; gap: .45rem; margin: 0; border: 1px solid var(--line, #dce5df); border-radius: 8px; padding: .4rem .6rem .5rem; }
+#weekly-planner .planner-templates legend { font-size: .66rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; color: var(--teal, #157965); padding: 0 .3rem; }
+#weekly-planner .planner-templates button.armed { background: #fbf1d9; border-color: #e0b45e; color: #825519; }
+#weekly-planner .planner-grid { display: grid; grid-template-columns: 2.2rem repeat(7, minmax(0, 1fr)); gap: .45rem; margin-top: 1rem; }
+#weekly-planner .planner-gutter { position: relative; height: var(--track-h); margin-top: calc(var(--head-h) + .3rem); }
+#weekly-planner .planner-gutter span { position: absolute; right: .3rem; transform: translateY(-50%); font-size: .62rem; color: var(--muted, #657875); }
+#weekly-planner .day-col { min-width: 0; }
+#weekly-planner .day-head { width: 100%; height: var(--head-h); margin-bottom: .3rem; padding: 0 .45rem; display: flex; align-items: center; justify-content: space-between; gap: .3rem; background: #edf4ef; border: 1px solid #cdded3; border-radius: 7px; color: var(--teal-dark, #0d5c4c); font-size: .78rem; font-weight: 700; }
+#weekly-planner .day-head:hover:not(:disabled) { background: #e2efe7; }
+#weekly-planner .day-plus { font-weight: 800; color: var(--teal, #157965); }
+#weekly-planner .day-track { position: relative; height: var(--track-h); border: 1px solid var(--line, #dce5df); border-radius: 8px; background-color: #fbfdfa; cursor: crosshair; background-image: repeating-linear-gradient(to bottom, transparent 0, transparent calc(100% / 24 - 1px), #e9efe9 calc(100% / 24 - 1px), #e9efe9 calc(100% / 24)); }
+#weekly-planner .win-block { position: absolute; margin: 0; left: calc(2px + var(--lane, 0) * (100% - 4px) / var(--day-lanes, 1)); width: calc((100% - 4px) / var(--day-lanes, 1)); top: calc(var(--t0, 0) * 100%); height: calc((var(--t1, 0) - var(--t0, 0)) * 100%); min-height: 13px; min-width: 6px; padding: 0 .3rem; display: flex; align-items: center; border: 0; border-left: 3px solid; border-radius: 4px; font-size: .62rem; font-weight: 650; line-height: 1.25; text-align: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#weekly-planner .win-block.rule-block { background: #fbefed; color: #92352e; border-color: #d9938d; }
+#weekly-planner .win-block.rule-limit { background: #fbf1d9; color: #825519; border-color: #dfb35e; }
+#weekly-planner .win-block.rule-allow { background: #e2f1e6; color: #276c47; border-color: #7fb98d; }
+#weekly-planner .win-block.cont { border-left-style: dashed; }
+#weekly-planner .win-block.cont::before { content: '\2039\00a0'; }
+#weekly-planner .win-block.selected, #weekly-planner .win-block:focus-visible { outline: 3px solid #4ba58f; outline-offset: 1px; }
+#weekly-planner .planner-ruler { display: none; position: relative; height: 1.15rem; margin: .35rem 0 0; }
+#weekly-planner .planner-ruler span { position: absolute; transform: translateX(-50%); font-size: .62rem; color: var(--muted, #657875); }
+#weekly-planner .planner-editor { margin-top: 1.1rem; }
+#weekly-planner .planner-edit-set { border: 1px solid var(--line, #dce5df); border-radius: 8px; padding: .9rem 1rem 1rem; margin: 0; min-width: 0; }
+#weekly-planner .planner-edit-set legend { font-size: .8rem; font-weight: 700; color: var(--teal-dark, #0d5c4c); padding: 0 .35rem; }
+#weekly-planner .planner-edit-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .7rem; }
+#weekly-planner .planner-field { display: block; margin: 0; font-weight: 400; }
+#weekly-planner .planner-field span { display: block; font-size: .68rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted, #657875); }
+#weekly-planner .planner-field select, #weekly-planner .planner-field input { width: 100%; margin-top: .3rem; padding: .45rem .5rem; font-size: .85rem; }
+#weekly-planner .planner-days { display: flex; gap: .35rem .8rem; flex-wrap: wrap; margin: .85rem 0 0; border: 1px solid var(--line, #dce5df); border-radius: 7px; padding: .55rem .7rem; }
+#weekly-planner .planner-days legend { font-size: .74rem; color: var(--muted, #657875); padding: 0 .3rem; }
+#weekly-planner .planner-day { font-size: .8rem; }
+#weekly-planner .planner-summary { margin: .8rem 0 0; }
+#weekly-planner .planner-edit-actions { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: .9rem; }
+#weekly-planner .planner-conflicts { margin-top: 1.1rem; border-top: 1px solid var(--line, #dce5df); padding-top: .8rem; }
+#weekly-planner .planner-conflicts .eyebrow { margin-bottom: .3rem; }
+#weekly-planner .planner-status { margin: 0; }
+#weekly-planner .planner-overlaps { list-style: none; margin: .5rem 0 0; padding: 0; display: flex; flex-direction: column; gap: .4rem; }
+#weekly-planner .planner-overlap { font-size: .8rem; background: #fff7e8; border: 1px solid #ecd8ab; color: #825519; border-radius: 7px; padding: .5rem .7rem; }
+@media (max-width: 719px) {
+  #weekly-planner { --track-h: 46px; padding: .9rem .8rem 1rem; }
+  #weekly-planner .planner-grid { grid-template-columns: minmax(0, 1fr); gap: .55rem; }
+  #weekly-planner .day-col { display: grid; grid-template-columns: var(--dayw) minmax(0, 1fr); gap: .45rem; align-items: center; }
+  #weekly-planner .planner-gutter { display: none; }
+  #weekly-planner .planner-ruler { display: block; margin-left: calc(var(--dayw) + .45rem); }
+  #weekly-planner .day-head { height: 2.6rem; margin-bottom: 0; }
+  #weekly-planner .day-track { cursor: default; height: max(46px, calc(var(--day-lanes, 1) * 26px + 8px)); background-image: repeating-linear-gradient(to right, transparent 0, transparent calc(100% / 24 - 1px), #e9efe9 calc(100% / 24 - 1px), #e9efe9 calc(100% / 24)); }
+  #weekly-planner .win-block { top: calc(3px + var(--lane, 0) * (100% - 6px) / var(--day-lanes, 1)); bottom: auto; height: calc((100% - 6px) / var(--day-lanes, 1)); min-height: 0; min-width: 10px; left: calc(var(--t0, 0) * 100%); width: calc((var(--t1, 0) - var(--t0, 0)) * 100%); right: auto; justify-content: center; padding: 0 .15rem; }
+  #weekly-planner .planner-edit-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 430px) {
+  #weekly-planner .planner-edit-grid { grid-template-columns: 1fr; }
+  #weekly-planner .planner-bar { flex-direction: column; align-items: stretch; }
+}
