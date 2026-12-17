@@ -1,5 +1,9 @@
+.github/workflows/android.yml
 .github/workflows/ci.yml
+.github/workflows/ios.yml
+.github/workflows/mobile-release.yml
 .gitignore
+LICENSE
 README.md
 TESTING.md
 apps/android/BUILD_NOTES.md

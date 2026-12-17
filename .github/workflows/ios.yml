@@ -1,0 +1,55 @@
+name: iOS CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ios:
+    name: Build and test iOS Simulator
+    runs-on: macos-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Run source checks
+        run: python3 -B scripts/ci.py check
+      - name: Build and run hosted tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          RUNTIME="$(xcrun simctl list runtimes -j | python3 -c 'import json,sys; r=[x for x in json.load(sys.stdin)["runtimes"] if x.get("isAvailable") and x.get("platform") == "iOS"]; print(sorted(r, key=lambda x: tuple(int(v) for v in x["version"].split(".")), reverse=True)[0]["identifier"])')"
+          DEVICE="$(xcrun simctl list devicetypes -j | python3 -c 'import json,sys; d=json.load(sys.stdin)["devicetypes"]; print(next((x["identifier"] for x in d if x["name"] == "iPhone 16"), next(x["identifier"] for x in d if "iPhone" in x["name"])))')"
+          UDID="$(xcrun simctl create "KidFirewall CI" "$DEVICE" "$RUNTIME")"
+          cleanup() { xcrun simctl shutdown "$UDID" >/dev/null 2>&1 || true; xcrun simctl delete "$UDID" >/dev/null 2>&1 || true; }
+          trap cleanup EXIT
+          xcodebuild -project apps/ios/KidFirewallLab.xcodeproj \
+            -scheme KidFirewallLab -configuration Debug \
+            -destination "platform=iOS Simulator,id=$UDID" \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            -disableAutomaticPackageResolution -skipPackageUpdates \
+            -parallel-testing-enabled NO test
+      - name: Package Simulator app
+        shell: bash
+        run: |
+          set -euo pipefail
+          APP="$RUNNER_TEMP/DerivedData/Build/Products/Debug-iphonesimulator/KidFirewallLab.app"
+          test -d "$APP"
+          ditto -c -k --sequesterRsrc --keepParent "$APP" "$RUNNER_TEMP/KidFirewallLab-simulator.zip"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: ios-simulator
+          path: ${{ runner.temp }}/KidFirewallLab-simulator.zip
+          if-no-files-found: error
+          retention-days: 14

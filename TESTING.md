@@ -23,6 +23,21 @@ For iOS UI tests, copy `apps/ios` to a disposable workspace. Place `qa/apple-ove
 
 For a synthetic integration test, map each guest’s loopback device port 18744 to the isolated server. The test driver uses a separate listener per client on guest port 18746. For example, start `python3 -B qa/extension_driver.py --participant 'Pixel 3:18746' --db "$FRESH_DB"` with a new private database, then run `testR8Extension` on the selected emulator. For `testR7AutoSync` use `qa/sync_driver.py` with a participant in the form `Pixel 3:18746:study`. These are opt-in test scenarios; do not use an existing session database or real user information.
 
+## GitHub Actions
+
+The `ci.yml` workflow runs the server-side checks, tests, smoke run and source packaging. `android.yml` builds the debug and instrumentation APKs and runs the 13 local Android instrumentation tests on an API 35 emulator. `ios.yml` builds the Simulator app and runs the hosted XCTest suite on the newest available iOS runtime. These workflows run for pull requests, pushes to `main` and version tags, and manual dispatches; they use read-only permissions and no signing credentials.
+
+`mobile-release.yml` is manual-only on `main` and uses the protected `mobile-release` environment. Signing and distribution run only when the corresponding secrets are configured:
+
+| Platform | Secrets |
+| --- | --- |
+| Android APK signing | `ANDROID_UPLOAD_KEYSTORE_BASE64`, `ANDROID_UPLOAD_KEYSTORE_PASSWORD`, `ANDROID_UPLOAD_KEY_ALIAS`, `ANDROID_UPLOAD_KEY_PASSWORD` |
+| Firebase App Distribution (optional) | `FIREBASE_APP_ID`, `GCP_WORKLOAD_IDENTITY_PROVIDER`, `GCP_SERVICE_ACCOUNT` |
+| iOS signing | `APPLE_TEAM_ID`, `IOS_DIST_P12_BASE64`, `IOS_DIST_P12_PASSWORD`, `IOS_PROFILE_BASE64`, `IOS_PROFILE_NAME` |
+| TestFlight upload (optional) | `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_APP_APPLE_ID`, `ASC_KEY_P8_BASE64` |
+
+All values are stored in 1Password under `infra-repo-secrets/kid-firewalls-mobile-release` and referenced in `pulumi/github-repos/repos/kid-firewalls.yaml` in the private infrastructure repository. Do not put signing files, provider API keys or passwords in this repository. Until those values are synchronized, the release job skips signed artifacts with a notice; the ordinary Android and iOS CI jobs still build and test the project.
+
 ## Source archive
 
 GitHub Actions runs validation on pull requests and pushes to `main` or `v*` tags. Pushes and manual runs also produce a verified source-only ZIP and its SHA-256 checksum. Native builds are local and require the prepared toolchains above. No job publishes a signed application or needs deployment credentials.
