@@ -32,7 +32,6 @@ The `ci.yml` workflow runs the server-side checks, tests, smoke run and source p
 | Platform | Secrets |
 | --- | --- |
 | Android APK signing | `ANDROID_UPLOAD_KEYSTORE_BASE64`, `ANDROID_UPLOAD_KEYSTORE_PASSWORD`, `ANDROID_UPLOAD_KEY_ALIAS`, `ANDROID_UPLOAD_KEY_PASSWORD` |
-| Firebase App Distribution (optional) | `FIREBASE_APP_ID`, `GCP_WORKLOAD_IDENTITY_PROVIDER`, `GCP_SERVICE_ACCOUNT` |
 | iOS signing | `APPLE_TEAM_ID`, `IOS_DIST_P12_BASE64`, `IOS_DIST_P12_PASSWORD`, `IOS_PROFILE_BASE64`, `IOS_PROFILE_NAME` |
 | TestFlight upload (optional) | `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_APP_APPLE_ID`, `ASC_KEY_P8_BASE64` |
 
