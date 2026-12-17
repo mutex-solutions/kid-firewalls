@@ -25,7 +25,7 @@ For a synthetic integration test, map each guest’s loopback device port 18744 
 
 ## GitHub Actions
 
-The `ci.yml` workflow runs the server-side checks, tests, smoke run and source packaging. `android.yml` builds the debug and instrumentation APKs and runs the 13 local Android instrumentation tests on an API 35 emulator. `ios.yml` builds the Simulator app and runs the hosted XCTest suite on the newest available iOS runtime. These workflows run for pull requests, pushes to `main` and version tags, and manual dispatches; they use read-only permissions and no signing credentials.
+The `ci.yml` workflow runs the server-side checks, tests, smoke run and source packaging. `android.yml` builds the debug and instrumentation APKs and runs the Android static project checks. Instrumented Android tests require a prepared local emulator. `ios.yml` builds the Simulator app and runs the hosted XCTest suite on the newest available iOS runtime. These workflows run for pull requests, pushes to `main` and version tags, and manual dispatches; they use read-only permissions and no signing credentials.
 
 `mobile-release.yml` is manual-only on `main` and uses the protected `mobile-release` environment. Signing and distribution run only when the corresponding secrets are configured:
 

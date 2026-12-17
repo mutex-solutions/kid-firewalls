@@ -121,7 +121,7 @@ jobs:
   ios:
     name: Sign iOS release archive
     if: github.ref == 'refs/heads/main'
-    runs-on: macos-latest
+    runs-on: macos-15
     environment: mobile-release
     timeout-minutes: 40
     steps:
