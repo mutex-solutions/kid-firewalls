@@ -13,7 +13,7 @@ concurrency:
 jobs:
   android:
     name: Sign Android release APK
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && vars.MOBILE_RELEASE_ENABLED == 'true'
     runs-on: ubuntu-24.04
     environment: mobile-release
     timeout-minutes: 35
@@ -120,7 +120,7 @@ jobs:
 
   ios:
     name: Sign iOS release archive
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && vars.MOBILE_RELEASE_ENABLED == 'true'
     runs-on: macos-15
     environment: mobile-release
     timeout-minutes: 40
