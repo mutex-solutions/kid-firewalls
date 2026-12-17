@@ -32,7 +32,8 @@ def validate(name, raw):
     require(name and str(p) == name and not p.is_absolute() and '..' not in p.parts
             and not any(k in p.parts for k in ('.git', '__pycache__', 'private-state'))
             and not re.search(r'[\\:\x00-\x1f]', name), 'invalid archive name')
-    require(name in {'config/sources.txt', '.github/workflows/ci.yml', '.gitignore', 'README.md', 'TESTING.md', 'preview.py'}
+    require(name in {'config/sources.txt', '.gitignore', 'LICENSE', 'README.md', 'TESTING.md', 'preview.py'}
+            or (len(p.parts) == 3 and p.parts[:2] == ('.github', 'workflows') and p.suffix in ('.yml', '.yaml'))
             or (p.parts[0] in {'apps', 'backend', 'qa', 'shared', 'config', 'scripts', 'docs'}
                 and p.suffix in SOURCE and not any(x.startswith('.') for x in p.parts)),
             'unexpected source type')

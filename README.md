@@ -41,6 +41,10 @@ Clients keep pairing credentials in memory. Foreground refresh is opt-in; a stal
 | `scripts/` | Local and CI entry points |
 | `qa/` | API tests, isolated scenario drivers and release verification |
 
+## License
+
+Copyright 2026 Mutex Solutions. Licensed under the [Apache License, Version 2.0](LICENSE).
+
 ## Development
 
 ```sh
