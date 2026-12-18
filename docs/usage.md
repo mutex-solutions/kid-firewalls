@@ -21,7 +21,7 @@ Open [http://127.0.0.1:18745/](http://127.0.0.1:18745/). The web service serves 
 - web console: `127.0.0.1:18745`
 - device API for simulators: `127.0.0.1:18744`
 
-The SQLite database lives in the `kid-firewalls-data` volume and survives `docker compose restart`; use `docker compose down -v` to reset. For a published image, set `KIDFW_IMAGE_TAG=v11.0.0` and run `docker compose pull` before `docker compose up`. To stop the stack: `docker compose down`.
+The SQLite database lives in the `kid-firewalls-data` volume and survives `docker compose restart`; use `docker compose down -v` to reset. For a published image, set `KIDFW_IMAGE_TAG=v11.0.1` and run `docker compose pull` before `docker compose up`. To stop the stack: `docker compose down`.
 
 ### Option B: Python from source
 

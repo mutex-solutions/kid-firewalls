@@ -94,6 +94,7 @@ docs/device-review-template.md
 docs/images/console-schedule.png
 docs/operations.md
 docs/releases/v11.0.0.md
+docs/releases/v11.0.1.md
 docs/usage.md
 preview.py
 qa/aggregate.py

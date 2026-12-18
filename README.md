@@ -44,8 +44,8 @@ The admin listener is not published directly; it is reached only through the web
 To run a published release image instead of building locally:
 
 ```sh
-KIDFW_IMAGE_TAG=v11.0.0 docker compose pull
-KIDFW_IMAGE_TAG=v11.0.0 docker compose up
+KIDFW_IMAGE_TAG=v11.0.1 docker compose pull
+KIDFW_IMAGE_TAG=v11.0.1 docker compose up
 ```
 
 GitHub Container Registry images are published from release tags as `ghcr.io/mutex-solutions/kid-firewalls-backend` and `ghcr.io/mutex-solutions/kid-firewalls-web`.
