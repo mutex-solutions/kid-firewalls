@@ -63,7 +63,7 @@ The process runs two independent HTTP/1.1 servers:
 - **Admin server** on `127.0.0.1:18745` — serves the static web console and admin JSON API.
 - **Device server** on `127.0.0.1:18744` — serves the mobile-style pairing and sync API.
 
-Both reject non-loopback bind addresses, validate `Host` and `Origin`, accept only `GET`/`POST`, and add `Cache-Control: no-store` and `X-Content-Type-Options: nosniff` to every response. The admin server never serves device routes and the device server never serves admin routes or static files. Ports are configurable, must differ, and `0` selects an ephemeral port for tests.
+By default both reject non-loopback bind addresses, validate `Host` and `Origin`, accept only `GET`/`POST`, and add `Cache-Control: no-store` and `X-Content-Type-Options: nosniff` to every response. The admin server never serves device routes and the device server never serves admin routes or static files. Ports are configurable, must differ, and `0` selects an ephemeral port for tests. In the Docker Compose deployment the backend explicitly binds `0.0.0.0` on the private container network so the nginx web service can proxy `/api/`; only host loopback ports are published, and the admin port is never exposed directly.
 
 ## Data model and policy resolution
 
@@ -165,7 +165,8 @@ The JSON config export contains profiles, policies and schedules, but deliberate
 - **Server CI** (`ci.yml`) runs preflight checks, the Python suite, the smoke simulation and deterministic source packaging on pushes, pull requests and version tags.
 - **Android CI** (`android.yml`) builds the debug and instrumentation APKs and runs static project checks.
 - **iOS CI** (`ios.yml`) builds the Simulator app and runs hosted XCTest with Xcode 26 on a macOS runner.
-- **Signed mobile release** (`mobile-release.yml`) is manual-only on `main`, uses the protected `mobile-release` environment, signs an Android APK and exports an iOS IPA, then uploads the IPA to TestFlight. Signing material is injected from protected environment secrets; no keys or profiles live in this repository.
+- **Docker images** (`docker.yml`) builds the `backend` and `web` images, runs a Compose smoke test, and on `v*` tags pushes both to GitHub Container Registry and creates a notes-only GitHub Release. No Android/iOS binaries are attached to GitHub Releases.
+- **Mobile release** (`mobile-release.yml`) is manual-only on `main`, uses the protected `mobile-release` environment, signs an Android APK and exports an iOS IPA; Android is distributed through Firebase App Distribution and iOS through TestFlight. Signing material is injected from protected environment secrets; no keys or profiles live in this repository.
 
 ## Security boundaries and non-goals
 

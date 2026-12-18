@@ -24,7 +24,33 @@ Kid Firewalls is a hands-on lab for exploring how family content-filter policies
 - **A small, dependency-light codebase.** The web console has no frontend build step, and the reference backend uses only the Python standard library.
 - **English and Vietnamese UI.** Built for bilingual families from the start.
 
-## Quick start
+## Quick start with Docker Compose
+
+Have Docker with Compose v2. From a clone of the repository:
+
+```sh
+docker compose up --build
+```
+
+Open [http://127.0.0.1:18745/](http://127.0.0.1:18745/). The stack starts two services:
+
+| Service | Host publication | Purpose |
+| --- | --- | --- |
+| `web` | `127.0.0.1:18745` | nginx serving the web console and proxying `/api/` to the backend |
+| `backend` | `127.0.0.1:18744` | Python API and the loopback device endpoint for the Android/iOS simulators |
+
+The admin listener is not published directly; it is reached only through the web reverse proxy. State persists in the `kid-firewalls-data` volume, and Compose runs web and backend as separate images. Reset with `docker compose down -v`.
+
+To run a published release image instead of building locally:
+
+```sh
+KIDFW_IMAGE_TAG=v11.0.0 docker compose pull
+KIDFW_IMAGE_TAG=v11.0.0 docker compose up
+```
+
+GitHub Container Registry images are published from release tags as `ghcr.io/mutex-solutions/kid-firewalls-backend` and `ghcr.io/mutex-solutions/kid-firewalls-web`.
+
+## Quick start from source
 
 Requirements: Python 3.11 or newer with the system time-zone database installed.
 
@@ -121,7 +147,9 @@ The Python backend owns the state and runs the two loopback servers. The web con
 
 ## Releases and mobile builds
 
-Signed Android APK and iOS IPA artifacts are attached to [GitHub Releases](https://github.com/mutex-solutions/kid-firewalls/releases/latest). The release workflow builds Android with a dedicated upload key and iOS with an Apple Distribution certificate and provisioning profile; iOS builds are also uploaded to TestFlight when App Store Connect credentials are configured.
+- **Web/backend images:** release tags build and push both images to GitHub Container Registry (`ghcr.io/mutex-solutions/kid-firewalls-web` and `ghcr.io/mutex-solutions/kid-firewalls-backend`). GitHub Releases are created with release notes only; no Android/iOS binaries are attached.
+- **Android:** signed release APK is distributed to testers through Firebase App Distribution.
+- **iOS:** signed IPA is uploaded to TestFlight.
 
 Local native builds require prepared toolchains (Gradle/JDK/Android SDK or Xcode on macOS). See [Building and testing](TESTING.md) for the exact commands.
 
@@ -146,7 +174,7 @@ Kid Firewalls does **not** install on a child’s device, inspect traffic, block
 
 ## Contributing and feedback
 
-Issues and focused pull requests are welcome. If this simulator is useful for exploring policy design, a ⭐ helps others find it. Please do not commit private data, captured traffic, account details, state files or signing material.
+Issues and focused pull requests are welcome. Branch from `main`, use a Conventional Commit subject, and fill in the [pull request template](.github/pull_request_template.md). See [CONTRIBUTING.md](CONTRIBUTING.md) for the full PR, commit and release rules. If this simulator is useful for exploring policy design, a ⭐ helps others find it. Please do not commit private data, captured traffic, account details, state files or signing material.
 
 ## License
 

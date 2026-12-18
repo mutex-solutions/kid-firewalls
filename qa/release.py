@@ -12,9 +12,9 @@ import sys
 import zipfile
 
 ROOT = 'kid-firewalls/'
-SOURCE = {'.gitignore', '.css', '.gradle', '.html', '.java', '.js', '.json',
-          '.md', '.pbxproj', '.png', '.properties', '.py', '.sh', '.sha256', '.strings',
-          '.swift', '.xcscheme', '.xml'}
+SOURCE = {'.backend', '.conf', '.css', '.gitignore', '.gradle', '.html', '.java', '.js',
+          '.json', '.md', '.pbxproj', '.png', '.properties', '.py', '.sh', '.sha256',
+          '.strings', '.swift', '.web', '.xcscheme', '.xml'}
 LIMIT = 96 * 1024 * 1024
 
 
@@ -32,9 +32,11 @@ def validate(name, raw):
     require(name and str(p) == name and not p.is_absolute() and '..' not in p.parts
             and not any(k in p.parts for k in ('.git', '__pycache__', 'private-state'))
             and not re.search(r'[\\:\x00-\x1f]', name), 'invalid archive name')
-    require(name in {'config/sources.txt', '.gitignore', 'LICENSE', 'README.md', 'TESTING.md', 'preview.py'}
+    require(name in {'config/sources.txt', '.dockerignore', '.gitignore', 'CONTRIBUTING.md',
+                       'LICENSE', 'README.md', 'TESTING.md', 'docker-compose.yml', 'preview.py'}
+            or name == '.github/pull_request_template.md'
             or (len(p.parts) == 3 and p.parts[:2] == ('.github', 'workflows') and p.suffix in ('.yml', '.yaml'))
-            or (p.parts[0] in {'apps', 'backend', 'qa', 'shared', 'config', 'scripts', 'docs'}
+            or (p.parts[0] in {'apps', 'backend', 'qa', 'shared', 'config', 'scripts', 'docs', 'deploy'}
                 and p.suffix in SOURCE and not any(x.startswith('.') for x in p.parts)),
             'unexpected source type')
     if p.suffix == '.png':

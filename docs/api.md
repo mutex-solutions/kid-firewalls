@@ -13,10 +13,12 @@ coordinator:
 | Admin   | `18745`      | Management UI plus admin JSON API               |
 | Device  | `18744`      | JSON API for paired devices ("mobile" API)      |
 
-Both servers bind to `127.0.0.1` only; any other bind address is rejected at
-startup. Ports are configurable at startup, must differ from each other, and `0`
-selects an ephemeral port. State is held in memory unless a private database file
-is supplied at startup; family responses carry a `persistent` flag reflecting this.
+By default both servers bind to `127.0.0.1` only; other addresses are rejected at
+startup except the explicit `KIDFW_BIND_HOST=0.0.0.0` container mode used behind the
+Docker Compose web proxy (never publish the admin port directly). Ports are
+configurable at startup, must differ from each other, and `0` selects an ephemeral
+port. State is held in memory unless a private database file is supplied at startup;
+family responses carry a `persistent` flag reflecting this.
 The lab makes no outbound connections, sends no CORS headers, never redirects,
 and does not log requests.
 

@@ -1,0 +1,31 @@
+# syntax=docker/dockerfile:1
+# Kid Firewalls backend: loopback-first Python server. In Compose the admin
+# port (18745) stays private behind the web reverse proxy; only the device
+# port (18744) is published on host loopback for the Android/iOS simulators.
+
+FROM python:3.12-slim AS runtime
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+RUN groupadd --system --gid 10001 kidfw \
+ && useradd --system --uid 10001 --gid kidfw --home-dir /nonexistent --shell /usr/sbin/nologin kidfw \
+ && install -d -o 10001 -g 10001 -m 700 /var/lib/kid-firewalls
+
+WORKDIR /app
+
+COPY backend ./backend
+COPY config ./config
+COPY shared/contract ./shared/contract
+COPY apps/web ./apps/web
+RUN chmod -R a+rX /app
+
+USER 10001
+
+EXPOSE 18744 18745
+VOLUME ["/var/lib/kid-firewalls"]
+
+HEALTHCHECK --interval=10s --timeout=3s --start-period=5s --retries=5 \
+  CMD ["python3", "-B", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:18745/api/state', timeout=2)"]
+
+ENTRYPOINT ["python3", "-B", "backend/console.py"]

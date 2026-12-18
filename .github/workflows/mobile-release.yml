@@ -17,6 +17,9 @@ jobs:
     runs-on: ubuntu-24.04
     environment: mobile-release
     timeout-minutes: 35
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -84,6 +87,37 @@ jobs:
           path: dist/kid-firewalls-release.apk
           if-no-files-found: error
           retention-days: 14
+      - name: Check Firebase distribution secrets
+        id: firebase
+        shell: bash
+        env:
+          APP_ID: ${{ secrets.FIREBASE_APP_ID }}
+          PROVIDER: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          ACCOUNT: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+        run: |
+          if [ -n "$APP_ID" ] && [ -n "$PROVIDER" ] && [ -n "$ACCOUNT" ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Firebase distribution secrets are not configured; upload skipped."
+          fi
+      - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
+        id: firebase_auth
+        if: steps.signing.outputs.available == 'true' && steps.firebase.outputs.available == 'true'
+        with:
+          workload_identity_provider: ${{ secrets.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+      - name: Distribute signed APK to Firebase testers
+        if: steps.signing.outputs.available == 'true' && steps.firebase.outputs.available == 'true'
+        shell: bash
+        env:
+          FIREBASE_APP_ID: ${{ secrets.FIREBASE_APP_ID }}
+          GROUPS: ${{ vars.FIREBASE_TESTER_GROUPS || 'testers' }}
+          GOOGLE_APPLICATION_CREDENTIALS: ${{ steps.firebase_auth.outputs.credentials_file_path }}
+        run: |
+          npx --yes firebase-tools@13.35.1 appdistribution:distribute \
+            dist/kid-firewalls-release.apk --app "$FIREBASE_APP_ID" --groups "$GROUPS" \
+            --release-notes "Kid Firewalls Android build ${GITHUB_RUN_NUMBER}"
 
   ios:
     env:

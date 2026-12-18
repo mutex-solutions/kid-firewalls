@@ -8,6 +8,23 @@ This guide walks through running the Kid Firewalls lab, using each part of the w
 
 Requirements: Python 3.11 or newer with the system time-zone database (`Asia/Ho_Chi_Minh` is the default).
 
+### Option A: Docker Compose
+
+With Docker and Compose v2 installed:
+
+```sh
+docker compose up --build
+```
+
+Open [http://127.0.0.1:18745/](http://127.0.0.1:18745/). The web service serves the console and proxies `/api/` to the private backend service. Only host loopback is published:
+
+- web console: `127.0.0.1:18745`
+- device API for simulators: `127.0.0.1:18744`
+
+The SQLite database lives in the `kid-firewalls-data` volume and survives `docker compose restart`; use `docker compose down -v` to reset. For a published image, set `KIDFW_IMAGE_TAG=v11.0.0` and run `docker compose pull` before `docker compose up`. To stop the stack: `docker compose down`.
+
+### Option B: Python from source
+
 ```sh
 git clone https://github.com/mutex-solutions/kid-firewalls.git
 cd kid-firewalls
@@ -39,7 +56,7 @@ The database file must be owned by you and mode `0600`. Keep it outside the chec
 python3 -B backend/console.py --admin-port 18755 --device-port 18754
 ```
 
-Environment variables `KIDFW_ADMIN_PORT`, `KIDFW_DEVICE_PORT` and `KIDFW_DB` are also supported; CLI flags win. Ports must differ, and the native clients expect the device server on `18744` unless you rebuild them. `--admin-port 0` or `--device-port 0` asks the OS for a temporary port; see `python3 -B backend/console.py --help` for details.
+Environment variables `KIDFW_ADMIN_PORT`, `KIDFW_DEVICE_PORT`, `KIDFW_DB` and `KIDFW_BIND_HOST` are also supported; CLI flags win. `KIDFW_BIND_HOST` defaults to `127.0.0.1`; `0.0.0.0` is intended only for the private Docker network behind the web proxy, never for direct public exposure. Ports must differ, and the native clients expect the device server on `18744` unless you rebuild them. `--admin-port 0` or `--device-port 0` asks the OS for a temporary port; see `python3 -B backend/console.py --help` for details.
 
 ## 2. Change the language
 
@@ -127,7 +144,7 @@ The Android app is a local preview client that talks only to `http://127.0.0.1:1
    adb reverse tcp:18744 tcp:18744
    ```
 
-4. Create an invite for a synthetic Android label in **Devices**, open the app, opt in to the local preview and pair with the code.
+4. Create an invite for a synthetic Android label in **Devices**, open the app, opt in to the local preview and pair with the code. When using Docker Compose, the device API is published on host loopback `127.0.0.1:18744`, so the same `adb reverse` command works.
 5. Sync, request extra time, approve/deny in **Requests**, and sync again.
 
 The app is an isolated lab client. Do not install test APKs on personal devices; see [Building and testing](../TESTING.md) and the [device readiness checklist](device-review-template.md).
@@ -141,7 +158,7 @@ The app is an isolated lab client. Do not install test APKs on personal devices;
    ```
 
 2. Boot an iOS Simulator and install/launch the built app.
-3. The Simulator shares the Mac’s loopback network, so it can reach `http://127.0.0.1:18744` directly when the backend is running on the same Mac.
+3. The Simulator shares the Mac’s loopback network, so it can reach `http://127.0.0.1:18744` directly when the backend (or Docker Compose device port) is running on the same Mac.
 4. Create an invite for a synthetic iOS label in **Devices**, then pair, sync and request time from the app.
 
 The iOS app supports the same manual sync, opt-in foreground auto-sync, request and disconnect flow as Android. Pairing credentials stay in memory.
