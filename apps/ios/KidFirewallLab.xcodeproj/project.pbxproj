@@ -13,6 +13,7 @@
 		D10000000000000000000004 /* family-policy.json in Resources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000004 /* family-policy.json */; };
 		D10000000000000000000005 /* FamilyPolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000005 /* FamilyPolicyTests.swift */; };
 		D10000000000000000000006 /* cases.json in Resources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000006 /* cases.json */; };
+		D10000000000000000000007 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000009 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -34,6 +35,7 @@
 		B10000000000000000000006 /* cases.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = cases.json; sourceTree = "<group>"; };
 		B10000000000000000000007 /* KidFirewallLab.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = KidFirewallLab.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B10000000000000000000008 /* KidFirewallLabTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = KidFirewallLabTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B10000000000000000000009 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -61,7 +63,8 @@
 				B10000000000000000000002 /* FamilyPolicy.swift */,
 				C10000000000000000000001 /* Localizable.strings */,
 				B10000000000000000000004 /* family-policy.json */,
-				A10000000000000000000004 /* Tests */,
+				A10000000000000000000004 /* Tests */,				B10000000000000000000009 /* Assets.xcassets */,
+
 				A10000000000000000000003 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -167,6 +170,7 @@
 			files = (
 				D10000000000000000000003 /* Localizable.strings in Resources */,
 				D10000000000000000000004 /* family-policy.json in Resources */,
+				D10000000000000000000007 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -299,6 +303,7 @@
 				);
 				MARKETING_VERSION = 11.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = org.kidfw.lab;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
@@ -325,6 +330,7 @@
 				);
 				MARKETING_VERSION = 11.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = org.kidfw.lab;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
