@@ -1,20 +1,50 @@
 # Kid Firewalls
 
-A local family-policy simulator for the web, Android and iOS. Compare weekly schedules, test sample decisions, review temporary requests and see which policy revision a simulated device last acknowledged. The interface supports English and Vietnamese.
+**A local-first family screen-time policy simulator for web, Android and iOS.**
 
-**This project does not monitor children, inspect network traffic, or block real apps.** All device labels and inputs are synthetic. The management console has no login and binds to loopback. Use it on an isolated development machine, not a public server.
+[![CI](https://github.com/mutex-solutions/kid-firewalls/actions/workflows/ci.yml/badge.svg)](https://github.com/mutex-solutions/kid-firewalls/actions/workflows/ci.yml)
+[![Android CI](https://github.com/mutex-solutions/kid-firewalls/actions/workflows/android.yml/badge.svg)](https://github.com/mutex-solutions/kid-firewalls/actions/workflows/android.yml)
+[![iOS CI](https://github.com/mutex-solutions/kid-firewalls/actions/workflows/ios.yml/badge.svg)](https://github.com/mutex-solutions/kid-firewalls/actions/workflows/ios.yml)
+[![Latest release](https://img.shields.io/github/v/release/mutex-solutions/kid-firewalls?color=0D625E)](https://github.com/mutex-solutions/kid-firewalls/releases/latest)
+[![License](https://img.shields.io/badge/license-Apache--2.0-0D625E.svg)](LICENSE)
+
+![Kid Firewalls web console showing the weekly schedule planner](docs/images/console-schedule.png)
+
+Kid Firewalls is a hands-on lab for exploring how family content-filter policies behave. Design weekly routines, test decisions minute by minute, simulate device sync, and review temporary requests — **without monitoring a child, inspecting network traffic, or controlling real apps**.
+
+> **Simulation only.** Every device label, policy and decision is synthetic. The management console has no login and binds to loopback (`127.0.0.1`). Use it on an isolated development machine, not as a public server.
+
+## Why you might ⭐ this repo
+
+- **See policy decisions, not just rules.** The simulator explains which window, exception, downtime or base rule won — and why.
+- **A real visual weekly planner.** Edit schedule windows on a calendar grid and get overlap warnings before saving.
+- **Versioned profiles with rollback.** Copy Home, Study or Weekend, publish changes, compare revisions and restore a previous policy.
+- **An end-to-end device story.** Pair a simulated Android or iOS client, sync policy revisions, acknowledge delivery, grant exceptions and approve or deny requests.
+- **One contract, three platforms.** Python, Android and iOS share a deterministic policy schema and 960 reference cases.
+- **A small, dependency-light codebase.** The web console has no frontend build step, and the reference backend uses only the Python standard library.
+- **English and Vietnamese UI.** Built for bilingual families from the start.
 
 ## Quick start
 
-Use Python 3.11 or 3.12 on Linux or macOS with the system time-zone database installed. The backend uses the Python standard library.
+Requirements: Python 3.11 or newer with the system time-zone database installed.
 
 ```sh
+git clone https://github.com/mutex-solutions/kid-firewalls.git
+cd kid-firewalls
 python3 -B backend/console.py
 ```
 
-Open [the dashboard](http://127.0.0.1:18745/) on the same machine. The device listener is separate, on `127.0.0.1:18744`. Stop the process with Ctrl+C. Without a database the server forgets its state on exit.
+Open [http://127.0.0.1:18745/](http://127.0.0.1:18745/) on the same machine. The admin server listens on `127.0.0.1:18745` and the device listener on `127.0.0.1:18744`. Stop with Ctrl+C. Without a database the session is ephemeral and resets on exit.
 
-To persist a private test session:
+### A five-minute tour
+
+1. **Schedules** — choose a profile and a template such as **School week**, or click an empty grid slot to add a window. Check the overlap analysis, then save.
+2. **Profiles** — copy a built-in profile, change one service rule and publish. Compare revisions to see exactly what changed.
+3. **Devices** — create a pairing invite for a synthetic device. In an isolated emulator or simulator, pair the client and sync the policy.
+4. **Requests** — ask for extra time from the client, then approve or deny it in the console and sync again.
+5. **Try the simulator** — check how the same service behaves across time windows, content kinds and signal states.
+
+For a deeper walkthrough, see the [usage guide](docs/usage.md). To persist a private test session:
 
 ```sh
 umask 077
@@ -22,30 +52,82 @@ mkdir -p "$HOME/.local/state/kid-firewalls"
 python3 -B backend/console.py --db "$HOME/.local/state/kid-firewalls/console.sqlite"
 ```
 
-1. Open **Profiles**, make a copy of Home, change one rule and publish. Use the version comparison to see what changed.
-2. In **Schedules**, choose a weekly template, edit the draft and save. Conflicting rules show which window takes precedence.
-3. For an end-to-end sample, use an isolated emulator or simulator. Pair it through **Devices**. In the simulator choose a service and time. Request extra time from the client, approve or deny in **Requests**, and sync to retrieve the decision.
+## Architecture at a glance
 
-Clients keep pairing credentials in memory. Foreground refresh is opt-in; a stale timestamp does not prove a device is offline. Policies are snapshots, not remotely enforced controls.
+```mermaid
+flowchart LR
+    subgraph Clients["Clients"]
+        Web["Web console<br/>apps/web"]
+        Android["Android client<br/>apps/android"]
+        IOS["iOS client<br/>apps/ios"]
+    end
+
+    subgraph Server["Local Python server — loopback only"]
+        Admin["Admin server :18745<br/>UI + /api/*"]
+        Device["Device server :18744<br/>/v1/*"]
+        Coordinator["Coordinator<br/>profiles, schedules, requests, exceptions"]
+        Store["Store<br/>in-memory or private SQLite"]
+    end
+
+    Contract["Shared policy contract<br/>5 services × 4 kinds × 2 signals × 24 hours"]
+
+    Web --> Admin
+    Android --> Device
+    IOS --> Device
+    Admin --> Coordinator
+    Device --> Coordinator
+    Coordinator --> Store
+    Contract -. "same schema + reference cases" .-> Coordinator
+    Contract -.-> Android
+    Contract -.-> IOS
+```
+
+The Python backend owns the state and runs the two loopback servers. The web console talks to the admin API; the native clients use the device API. The shared contract keeps all three platforms aligned. Read [docs/architecture.md](docs/architecture.md) for components, data flows, invariants and design trade-offs.
+
+## What you can explore
+
+| Area | What it demonstrates |
+| --- | --- |
+| **Profiles** | Built-in Home, Study and Weekend profiles, up to 12 profiles, publish history and rollback |
+| **Schedules** | Visual weekly planner, templates, holidays, overnight windows, conflict detection and precedence |
+| **Simulator** | Deterministic outcomes across services, content kinds, signal states and local hours |
+| **Devices** | Invite codes, loopback pairing, bearer tokens stored as SHA-256 digests, sync/ack status |
+| **Requests** | Temporary access requests, approve/deny flow, expiring exceptions and audit trail |
+| **Config exchange** | Portable JSON export/restore with profile merge preview |
+| **Persistence** | Ephemeral memory mode or a private SQLite database with backup, verify and upgrade tools |
 
 ## Repository map
 
 | Path | Purpose |
 | --- | --- |
-| `backend/` | Loopback HTTP server, scheduling, SQLite and migration tools |
-| `apps/web/` | Browser console without a frontend build step |
+| `backend/` | Loopback HTTP server, coordinator, scheduling, insights, SQLite and migration tools |
+| `apps/web/` | Browser console — plain HTML, CSS and JavaScript with no build step |
 | `apps/android/` | Android application and instrumentation tests |
-| `apps/ios/` | Swift application, Xcode project and hosted tests |
+| `apps/ios/` | Swift application, Xcode project, AppIcon and hosted tests |
 | `shared/contract/` | Reference evaluator, policy schema and shared fixtures |
 | `config/defaults.json` | Version, build, default ports, timezone and policy schema |
 | `scripts/` | Local and CI entry points |
-| `qa/` | API tests, isolated scenario drivers and release verification |
+| `qa/` | Tests, isolated scenario drivers and release verification |
+| `docs/` | Architecture, usage, API, operations and device-readiness docs |
 
-## License
+## Documentation
 
-Copyright 2026 Mutex Solutions. Licensed under the [Apache License, Version 2.0](LICENSE).
+- [Usage guide](docs/usage.md) — start the console, explore each screen and run the mobile clients locally.
+- [Architecture](docs/architecture.md) — components, policy resolution, pairing/sync flow and design decisions.
+- [HTTP API reference](docs/api.md) — admin and device endpoints, schemas, status codes and examples.
+- [Configuration and data](docs/operations.md) — ports, environment variables, SQLite maintenance and config export/restore.
+- [Building and testing](TESTING.md) — local checks, native builds, CI workflows and source archives.
+- [Device readiness checklist](docs/device-review-template.md) — preflight checklist for isolated physical-device tests.
 
-## Development
+## Releases and mobile builds
+
+Signed Android APK and iOS IPA artifacts are attached to [GitHub Releases](https://github.com/mutex-solutions/kid-firewalls/releases/latest). The release workflow builds Android with a dedicated upload key and iOS with an Apple Distribution certificate and provisioning profile; iOS builds are also uploaded to TestFlight when App Store Connect credentials are configured.
+
+Local native builds require prepared toolchains (Gradle/JDK/Android SDK or Xcode on macOS). See [Building and testing](TESTING.md) for the exact commands.
+
+## Quality and verification
+
+The repository is intentionally testable without devices, network access or credentials:
 
 ```sh
 python3 -B scripts/ci.py check
@@ -53,4 +135,19 @@ python3 -B scripts/ci.py test
 python3 -B scripts/ci.py smoke
 ```
 
-Read the [API reference](docs/api.md), [configuration and data guide](docs/operations.md), [test and build guide](TESTING.md), and [device readiness checklist](docs/device-review-template.md). Do not commit private data, captured traffic, account details, state files or signing material.
+- `check` validates version metadata, source manifests, fixture equivalence, Android/iOS project structure and the shared contract.
+- `test` runs the Python test suite (149 tests) using temporary files and local-only ports.
+- `smoke` exercises parallel simulated clients and server recovery.
+- The shared contract covers **960** deterministic cases (5 services × 4 content kinds × 2 signal states × 24 hours).
+
+## What this project is not
+
+Kid Firewalls does **not** install on a child’s device, inspect traffic, block apps, bypass any platform control, or act as parental-control software. It is a **policy and synchronization simulator** for learning, design review and testing. Pairing credentials stay in client memory, policies are snapshots rather than remotely enforced controls, and a stale timestamp does not prove a device is offline.
+
+## Contributing and feedback
+
+Issues and focused pull requests are welcome. If this simulator is useful for exploring policy design, a ⭐ helps others find it. Please do not commit private data, captured traffic, account details, state files or signing material.
+
+## License
+
+Copyright 2026 Mutex Solutions. Licensed under the [Apache License, Version 2.0](LICENSE).

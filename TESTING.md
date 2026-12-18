@@ -8,16 +8,18 @@ python3 -B scripts/ci.py test
 python3 -B scripts/ci.py smoke
 ```
 
-The checks validate version consistency and native inputs before running the reference policy cases. The test suite uses temporary files and local-only ports. Smoke tests exercise parallel clients and server recovery. The longer optional run is `python3 -B qa/reliability.py --rounds 1200 --interval 6.05 --restart-every 40`. It runs seven simulated HTTP clients, not seven physical devices. Test time depends on the host.
+`check` validates version consistency, source manifests, strict policy fixtures, Android/iOS project structure and the shared contract. `test` runs the Python unit suite (149 tests) with temporary files and local-only ports. `smoke` exercises parallel simulated clients and server recovery. The longer optional run is `python3 -B qa/reliability.py --rounds 1200 --interval 6.05 --restart-every 40`; it runs seven simulated HTTP clients, not seven physical devices, and its duration depends on the host.
 
 ## Build clients
 
-Use an isolated working copy with prepared toolchains. Android requires Gradle 8.9, JDK 17, Android SDK 35 and a populated offline cache. For iOS use Xcode on macOS with a Simulator runtime. The build commands do not deploy to hardware.
+Use an isolated working copy with prepared toolchains. Android requires Gradle 8.9, JDK 17, Android SDK 35 and a prepared offline dependency cache. For iOS use Xcode on macOS with a Simulator runtime. Build commands do not deploy to hardware.
 
 ```sh
 python3 -B scripts/ci.py android
 python3 -B scripts/ci.py ios
 ```
+
+The Android debug APK uses the standard Android debug key; signed release APKs are produced by the manual release workflow. Do not install test APKs on personal devices.
 
 For iOS UI tests, copy `apps/ios` to a disposable workspace. Place `qa/apple-overlay/LabUITests.swift` beside the application sources, its `project.pbxproj` under `KidFirewallLab.xcodeproj`, and `LabUISmoke.xcscheme` in the shared schemes folder. Select a dedicated test simulator explicitly. Run hosted tests with the `KidFirewallLab` scheme and UI tests with `LabUISmoke`. The standalone `preview.py --check` command takes `--simulator` and `--app`; `--start` opts into launching the selected simulator and console. The launcher does not discover or choose a physical device.
 
@@ -25,21 +27,24 @@ For a synthetic integration test, map each guest’s loopback device port 18744 
 
 ## GitHub Actions
 
-The `ci.yml` workflow runs the server-side checks, tests, smoke run and source packaging. `android.yml` builds the debug and instrumentation APKs and runs the Android static project checks. Instrumented Android tests require a prepared local emulator. `ios.yml` builds the Simulator app and runs the hosted XCTest suite on the newest available iOS runtime. These workflows run for pull requests, pushes to `main` and version tags, and manual dispatches; they use read-only permissions and no signing credentials.
+- `ci.yml` — server preflight, 149 Python tests, smoke simulation, deterministic source packaging and checksum verification.
+- `android.yml` — builds the debug and instrumentation APKs and runs Android static project checks. Instrumented tests that need hardware virtualization remain local/emulator-lab work.
+- `ios.yml` — builds the Simulator app and runs the hosted XCTest suite using Xcode 26 on a macOS runner.
+- `mobile-release.yml` — manual-only on `main`; uses the protected `mobile-release` environment to sign an Android APK, archive/export a signed iOS IPA and upload it to TestFlight, and attach both artifacts to the workflow run.
 
-`mobile-release.yml` is manual-only on `main` and uses the protected `mobile-release` environment. Signing and distribution run only when the corresponding secrets are configured:
+All pull-request workflows use read-only permissions and no signing credentials. The release workflow expects these protected environment secrets (never commit them to the repository):
 
-| Platform | Secrets |
+| Purpose | Secret names |
 | --- | --- |
-| Android APK signing | `ANDROID_UPLOAD_KEYSTORE_BASE64`, `ANDROID_UPLOAD_KEYSTORE_PASSWORD`, `ANDROID_UPLOAD_KEY_ALIAS`, `ANDROID_UPLOAD_KEY_PASSWORD` |
+| Android signing | `ANDROID_UPLOAD_KEYSTORE_BASE64`, `ANDROID_UPLOAD_KEYSTORE_PASSWORD`, `ANDROID_UPLOAD_KEY_ALIAS`, `ANDROID_UPLOAD_KEY_PASSWORD` |
 | iOS signing | `APPLE_TEAM_ID`, `IOS_DIST_P12_BASE64`, `IOS_DIST_P12_PASSWORD`, `IOS_PROFILE_BASE64`, `IOS_PROFILE_NAME` |
-| TestFlight upload (optional) | `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_APP_APPLE_ID`, `ASC_KEY_P8_BASE64` |
+| TestFlight upload | `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_APP_APPLE_ID`, `ASC_KEY_P8_BASE64` |
 
-All values are stored in 1Password under `infra-repo-secrets/kid-firewalls-mobile-release` and referenced in `pulumi/github-repos/repos/kid-firewalls.yaml` in the private infrastructure repository. Do not put signing files, provider API keys or passwords in this repository. Until those values are synchronized, the release job skips signed artifacts with a notice; the ordinary Android and iOS CI jobs still build and test the project.
+The release jobs check whether their secrets are configured and skip signing with a notice when they are not. Never place keystores, `.p12`/`.p8` files, mobileprovision profiles or passwords in the repository.
 
 ## Source archive
 
-GitHub Actions runs validation on pull requests and pushes to `main` or `v*` tags. Pushes and manual runs also produce a verified source-only ZIP and its SHA-256 checksum. Native builds are local and require the prepared toolchains above. No job publishes a signed application or needs deployment credentials.
+GitHub Actions runs validation on pull requests and pushes to `main` or `v*` tags. Pushes and manual runs also produce a verified source-only ZIP and its SHA-256 checksum. Signed Android/iOS artifacts come from the manual release workflow, not from ordinary pull-request CI.
 
 ```sh
 python3 -B scripts/ci.py package --output dist

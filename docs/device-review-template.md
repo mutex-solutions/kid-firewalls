@@ -2,6 +2,8 @@
 
 This is a preflight checklist, not permission to install software or proof of enforcement. Keep results outside source control. Use a dedicated test device, never a personal or child account.
 
+See the [usage guide](usage.md) for the local simulator flow and [architecture](architecture.md) for the security boundaries.
+
 - [ ] Record the exact reviewed build and intended platform. Get explicit owner approval for the test, its network scope and any signing or provisioning.
 - [ ] Confirm the device can be reset and that no real accounts, messages or traffic will be used. Prepare a removal procedure.
 - [ ] Verify bundle identity, permitted capabilities, loopback-only transport and an isolated test relay. Stop if a public endpoint, a new permission or an unknown device is required.

@@ -1,8 +1,12 @@
-# Family Console Lab — HTTP API Reference
+# Kid Firewalls — HTTP API reference
 
-The Family Console lab is a synthetic, loopback-only fixture for managing family
-content-filter policies. It runs two independent HTTP/1.1 servers in one process,
-backed by a single thread-safe coordinator:
+Kid Firewalls is a synthetic, loopback-only lab for exploring family content-filter
+policies. This reference documents the local HTTP API used by the web console and
+the Android/iOS simulators. See the [usage guide](usage.md) and
+[architecture](architecture.md) for the surrounding flows and concepts.
+
+The process runs two independent HTTP/1.1 servers backed by one thread-safe
+coordinator:
 
 | Server  | Default port | Purpose                                        |
 | ------- | ------------ | ---------------------------------------------- |

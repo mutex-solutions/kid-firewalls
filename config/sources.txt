@@ -79,8 +79,11 @@ backend/test_settings.py
 config/defaults.json
 config/sources.txt
 docs/api.md
+docs/architecture.md
 docs/device-review-template.md
+docs/images/console-schedule.png
 docs/operations.md
+docs/usage.md
 preview.py
 qa/aggregate.py
 qa/apple-overlay/LabUISmoke.xcscheme
