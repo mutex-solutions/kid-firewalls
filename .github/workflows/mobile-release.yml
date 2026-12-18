@@ -2,6 +2,15 @@ name: Signed mobile release
 
 on:
   workflow_dispatch:
+    inputs:
+      android:
+        description: Build and distribute Android APK to Firebase App Distribution
+        type: boolean
+        default: true
+      ios:
+        description: Build and upload iOS IPA to TestFlight
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -13,7 +22,7 @@ concurrency:
 jobs:
   android:
     name: Sign Android release APK
-    if: github.ref == 'refs/heads/main' && vars.MOBILE_RELEASE_ENABLED == 'true'
+    if: github.ref == 'refs/heads/main' && vars.MOBILE_RELEASE_ENABLED == 'true' && inputs.android
     runs-on: ubuntu-24.04
     environment: mobile-release
     timeout-minutes: 35
@@ -123,7 +132,7 @@ jobs:
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
     name: Sign iOS release archive
-    if: github.ref == 'refs/heads/main' && vars.MOBILE_RELEASE_ENABLED == 'true'
+    if: github.ref == 'refs/heads/main' && vars.MOBILE_RELEASE_ENABLED == 'true' && inputs.ios
     runs-on: macos-15
     environment: mobile-release
     timeout-minutes: 40
