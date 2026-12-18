@@ -34,7 +34,7 @@ def validate(name, raw):
             and not re.search(r'[\\:\x00-\x1f]', name), 'invalid archive name')
     require(name in {'config/sources.txt', '.dockerignore', '.gitignore', 'CONTRIBUTING.md',
                        'LICENSE', 'README.md', 'TESTING.md', 'docker-compose.yml', 'preview.py'}
-            or name == '.github/pull_request_template.md'
+            or name in {'.github/dependabot.yml', '.github/pull_request_template.md'}
             or (len(p.parts) == 3 and p.parts[:2] == ('.github', 'workflows') and p.suffix in ('.yml', '.yaml'))
             or (p.parts[0] in {'apps', 'backend', 'qa', 'shared', 'config', 'scripts', 'docs', 'deploy'}
                 and p.suffix in SOURCE and not any(x.startswith('.') for x in p.parts)),

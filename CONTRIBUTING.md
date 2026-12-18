@@ -45,6 +45,8 @@ Open a pull request against `main` and fill in [.github/pull_request_template.md
 
 CI must be green before merge. `check`, `test`, `smoke`, Android static/build and iOS Simulator checks run on pull requests; `docker.yml` builds both images and runs the Compose smoke test. The `docker` workflow builds without pushing on pull requests.
 
+Security checks: `security-scan.yml` runs Trivy filesystem and image scans, and the `security-gate` job must pass. Dependabot version updates are configured in `.github/dependabot.yml`; Dependabot alerts are enabled through the repo's vulnerability-alert setting. Do not disable or bypass the security gate without maintainer approval.
+
 ## Release rules
 
 Releases follow the same shape as the sibling ProxCloud repository:

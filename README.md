@@ -153,6 +153,12 @@ The Python backend owns the state and runs the two loopback servers. The web con
 
 Local native builds require prepared toolchains (Gradle/JDK/Android SDK or Xcode on macOS). See [Building and testing](TESTING.md) for the exact commands.
 
+## Security
+
+- **Trivy security scanning** (`security-scan.yml`) scans the repository filesystem (vulnerabilities, secrets and Dockerfile misconfigurations) and both container images for fixable HIGH/CRITICAL vulnerabilities on pull requests, `main`, release tags, daily and manual runs.
+- **Dependabot** is configured for GitHub Actions, Android Gradle and Docker base images, and Dependabot alerts are enabled for the repository.
+- Report security-sensitive issues privately to the maintainers; do not open a public issue with exploit details or secrets.
+
 ## Quality and verification
 
 The repository is intentionally testable without devices, network access or credentials:

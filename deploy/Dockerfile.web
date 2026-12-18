@@ -1,14 +1,21 @@
 # syntax=docker/dockerfile:1
 # Kid Firewalls web console: static assets served by nginx with /api proxied to
-# the backend service on the private Compose network.
+# the backend service on the private Compose network. Runs as the non-root
+# `nginx` user on port 8080 with all writable paths under /tmp/nginx.
 
-FROM nginx:1.27-alpine AS runtime
+FROM nginx:1.30.9-alpine3.24 AS runtime
 
-COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
-COPY apps/web /usr/share/nginx/html
-RUN chmod -R a+rX /etc/nginx/conf.d/default.conf /usr/share/nginx/html
+RUN apk upgrade --no-cache \
+ && install -d -o nginx -g nginx -m 700 /tmp/nginx
 
-EXPOSE 80
+COPY --chmod=644 deploy/nginx.conf /etc/nginx/nginx.conf
+COPY --chown=nginx:nginx --chmod=755 apps/web /usr/share/nginx/html
+
+USER nginx
+
+EXPOSE 8080
 
 HEALTHCHECK --interval=10s --timeout=3s --start-period=5s --retries=5 \
-  CMD ["wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+  CMD ["wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+
+ENTRYPOINT ["nginx", "-g", "daemon off;"]

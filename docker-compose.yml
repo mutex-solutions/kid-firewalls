@@ -6,7 +6,7 @@
 #
 # The admin listener stays internal and is reached through the web reverse
 # proxy. Only host loopback is published:
-#   web      127.0.0.1:18745  -> nginx :80
+#   web      127.0.0.1:18745  -> nginx :8080
 #   backend  127.0.0.1:18744  -> device API for Android/iOS simulators
 #
 # State is stored in the named volume `kid-firewalls-data`.
@@ -44,7 +44,7 @@ services:
       backend:
         condition: service_healthy
     ports:
-      - "127.0.0.1:18745:80"
+      - "127.0.0.1:18745:8080"
 
 volumes:
   kid-firewalls-data:
