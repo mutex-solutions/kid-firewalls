@@ -341,7 +341,7 @@ def main():
     test_res_paths = expand(test_resources)
     ck.check(app_src_paths == ["KidFirewallLabApp.swift", "FamilyPolicy.swift"],
              "app source membership wrong: %s" % app_src_paths)
-    ck.check(sorted(app_res_paths) == sorted(["en.lproj/Localizable.strings", "family-policy.json"]),
+    ck.check(sorted(app_res_paths) == sorted(["Assets.xcassets", "en.lproj/Localizable.strings", "family-policy.json"]),
              "app resource membership wrong: %s" % app_res_paths)
     ck.check(test_src_paths == ["Tests/FamilyPolicyTests.swift"],
              "test source membership wrong: %s" % test_src_paths)

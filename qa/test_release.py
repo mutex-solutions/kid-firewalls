@@ -41,3 +41,11 @@ class ReleaseTests(unittest.TestCase):
                 release.validate(name, b'example')
         with self.assertRaises(ValueError):
             release.validate('evidence/body.json', b'{"code":"synthetic"}')
+
+    def test_png_icons_are_limited_to_app_icon_assets(self):
+        valid = b'\x89PNG\r\n\x1a\n' + b'example'
+        release.validate('apps/ios/Assets.xcassets/AppIcon.appiconset/icon-1024.png', valid)
+        for name, raw in [('apps/ios/icon.png', valid),
+                          ('apps/ios/Assets.xcassets/AppIcon.appiconset/icon-1024.png', b'not-a-png')]:
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                release.validate(name, raw)

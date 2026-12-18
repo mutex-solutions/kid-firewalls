@@ -13,7 +13,7 @@ import zipfile
 
 ROOT = 'kid-firewalls/'
 SOURCE = {'.gitignore', '.css', '.gradle', '.html', '.java', '.js', '.json',
-          '.md', '.pbxproj', '.properties', '.py', '.sh', '.sha256', '.strings',
+          '.md', '.pbxproj', '.png', '.properties', '.py', '.sh', '.sha256', '.strings',
           '.swift', '.xcscheme', '.xml'}
 LIMIT = 96 * 1024 * 1024
 
@@ -37,6 +37,11 @@ def validate(name, raw):
             or (p.parts[0] in {'apps', 'backend', 'qa', 'shared', 'config', 'scripts', 'docs'}
                 and p.suffix in SOURCE and not any(x.startswith('.') for x in p.parts)),
             'unexpected source type')
+    if p.suffix == '.png':
+        require(name.startswith('apps/ios/Assets.xcassets/AppIcon.appiconset/')
+                and raw.startswith(b'\x89PNG\r\n\x1a\n') and len(raw) <= 2 * 1024 * 1024,
+                'unexpected binary source type')
+        return
     text = raw.decode('utf-8')
     require(not re.search(r'-----BEGIN (?:[A-Z0-9 ]+ )?PRIVATE KEY-----|'
                           r'\b(?:gh[pousr]_|glpat-|github_pat_|ops_)[a-zA-Z0-9_-]{16,}|'
