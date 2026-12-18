@@ -122,7 +122,8 @@ jobs:
             if curl -fsS http://127.0.0.1:18745/api/state >/dev/null 2>&1; then break; fi
             sleep 2
           done
-          curl -fsS http://127.0.0.1:18745/ | grep -q 'Family Console'
+          curl -fsS http://127.0.0.1:18745/ -o /tmp/kid-firewalls-index.html
+          grep -q 'Family Console' /tmp/kid-firewalls-index.html
           curl -fsS http://127.0.0.1:18745/api/state >/dev/null
           curl -fsS http://127.0.0.1:18745/api/manage >/dev/null
           docker compose ps
