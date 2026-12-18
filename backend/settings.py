@@ -1,4 +1,4 @@
-"""Portable defaults. Addresses are intentionally not configurable."""
+"""Portable defaults. Listener addresses are loopback unless a container opts in."""
 import json
 import os
 from pathlib import Path
@@ -29,3 +29,11 @@ def db_path(environ=None):
     if not path.is_absolute():
         raise ValueError('KIDFW_DB must be absolute')
     return str(path)
+
+
+def bind_host(environ=None):
+    env = os.environ if environ is None else environ
+    value = env.get('KIDFW_BIND_HOST', '127.0.0.1')
+    if value not in ('127.0.0.1', '0.0.0.0'):
+        raise ValueError('KIDFW_BIND_HOST must be 127.0.0.1 or 0.0.0.0')
+    return value

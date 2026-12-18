@@ -30,13 +30,15 @@ For a synthetic integration test, map each guest’s loopback device port 18744 
 - `ci.yml` — server preflight, 149 Python tests, smoke simulation, deterministic source packaging and checksum verification.
 - `android.yml` — builds the debug and instrumentation APKs and runs Android static project checks. Instrumented tests that need hardware virtualization remain local/emulator-lab work.
 - `ios.yml` — builds the Simulator app and runs the hosted XCTest suite using Xcode 26 on a macOS runner.
-- `mobile-release.yml` — manual-only on `main`; uses the protected `mobile-release` environment to sign an Android APK, archive/export a signed iOS IPA and upload it to TestFlight, and attach both artifacts to the workflow run.
+- `docker.yml` — builds the `backend` and `web` images, runs a Docker Compose smoke test, pushes both images to GitHub Container Registry on `v*` tags (and dev/manual tags), and creates a notes-only GitHub Release. No mobile binaries are attached to releases.
+- `mobile-release.yml` — manual-only on `main`; uses the protected `mobile-release` environment to sign an Android APK, distribute it through Firebase App Distribution, archive/export a signed iOS IPA and upload it to TestFlight.
 
 All pull-request workflows use read-only permissions and no signing credentials. The release workflow expects these protected environment secrets (never commit them to the repository):
 
 | Purpose | Secret names |
 | --- | --- |
 | Android signing | `ANDROID_UPLOAD_KEYSTORE_BASE64`, `ANDROID_UPLOAD_KEYSTORE_PASSWORD`, `ANDROID_UPLOAD_KEY_ALIAS`, `ANDROID_UPLOAD_KEY_PASSWORD` |
+| Firebase App Distribution | `FIREBASE_APP_ID`, `GCP_WORKLOAD_IDENTITY_PROVIDER`, `GCP_SERVICE_ACCOUNT` |
 | iOS signing | `APPLE_TEAM_ID`, `IOS_DIST_P12_BASE64`, `IOS_DIST_P12_PASSWORD`, `IOS_PROFILE_BASE64`, `IOS_PROFILE_NAME` |
 | TestFlight upload | `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_APP_APPLE_ID`, `ASC_KEY_P8_BASE64` |
 
@@ -44,7 +46,7 @@ The release jobs check whether their secrets are configured and skip signing wit
 
 ## Source archive
 
-GitHub Actions runs validation on pull requests and pushes to `main` or `v*` tags. Pushes and manual runs also produce a verified source-only ZIP and its SHA-256 checksum. Signed Android/iOS artifacts come from the manual release workflow, not from ordinary pull-request CI.
+GitHub Actions runs validation on pull requests and pushes to `main` or `v*` tags. Pushes and manual runs also produce a verified source-only ZIP and its SHA-256 checksum. Signed Android/iOS artifacts come from the manual mobile release workflow and are distributed to Firebase/TestFlight, not attached to GitHub Releases.
 
 ```sh
 python3 -B scripts/ci.py package --output dist

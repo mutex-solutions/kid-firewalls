@@ -76,9 +76,10 @@ class LabServer(http.server.ThreadingHTTPServer):
         super().__init__(address, handler)
 
     def server_bind(self):
-        # Keep strictly to IPv4 loopback for the lab.
-        if self.server_address[0] not in ("127.0.0.1", "localhost"):
-            raise ValueError("lab server must bind loopback")
+        # Default to IPv4 loopback; containers may explicitly opt into the
+        # private container network with 0.0.0.0 while publishing only loopback.
+        if self.server_address[0] not in ("127.0.0.1", "0.0.0.0"):
+            raise ValueError("lab server must bind loopback or the container wildcard")
         super().server_bind()
 
     def handle_error(self, request, client_address):
@@ -472,14 +473,17 @@ class DeviceHandler(BaseHandler):
             self._dispatch_error(exc)
 
 
-def make_servers(admin_port=0, device_port=0, web_dir=DEFAULT_WEB_DIR, policy_path=DEFAULT_POLICY, coordinator=None, db_path=None):
-    """Create (but do not start) the admin and device loopback servers."""
+def make_servers(admin_port=0, device_port=0, web_dir=DEFAULT_WEB_DIR, policy_path=DEFAULT_POLICY,
+                 coordinator=None, db_path=None, bind_host="127.0.0.1"):
+    """Create (but do not start) the admin and device listeners."""
+    if bind_host not in ("127.0.0.1", "0.0.0.0"):
+        raise ValueError("bind_host must be 127.0.0.1 or 0.0.0.0")
     if coordinator is None:
         policy = reference.load_policy(policy_path)
         coordinator = Coordinator(policy, db_path=db_path)
-    admin = LabServer(("127.0.0.1", admin_port), AdminHandler, coordinator, "admin", web_dir)
+    admin = LabServer((bind_host, admin_port), AdminHandler, coordinator, "admin", web_dir)
     try:
-        device = LabServer(("127.0.0.1", device_port), DeviceHandler, coordinator, "device", web_dir)
+        device = LabServer((bind_host, device_port), DeviceHandler, coordinator, "device", web_dir)
     except Exception:
         admin.server_close()
         raise
@@ -493,6 +497,7 @@ def parse_args(argv=None):
     parser.add_argument("--version", action="version", version=settings.VERSION)
     parser.add_argument("--admin-port", type=int)
     parser.add_argument("--device-port", type=int)
+    parser.add_argument("--bind-host", default=None)
     parser.add_argument("--web-dir", default=str(DEFAULT_WEB_DIR))
     parser.add_argument("--policy", default=str(DEFAULT_POLICY))
     parser.add_argument("--db", default=None)
@@ -504,6 +509,8 @@ def parse_args(argv=None):
             args.device_port = settings.port('device_port')
         if args.db is None:
             args.db = settings.db_path()
+        if args.bind_host is None:
+            args.bind_host = settings.bind_host()
     except ValueError as exc:
         parser.error(str(exc))
     for name, value in (("admin-port", args.admin_port), ("device-port", args.device_port)):
@@ -511,6 +518,8 @@ def parse_args(argv=None):
             parser.error(f"{name} must be in 0..65535")
     if args.admin_port != 0 and args.admin_port == args.device_port:
         parser.error("admin-port and device-port must differ")
+    if args.bind_host not in ("127.0.0.1", "0.0.0.0"):
+        parser.error("bind-host must be 127.0.0.1 or 0.0.0.0")
     return args
 
 
@@ -523,6 +532,7 @@ def main(argv=None):
             web_dir=args.web_dir,
             policy_path=args.policy,
             db_path=args.db,
+            bind_host=args.bind_host,
         )
     except CoordinatorError as exc:
         print(f"cannot initialize lab state: {exc.message}", file=sys.stderr)

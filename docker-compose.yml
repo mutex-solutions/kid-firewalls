@@ -1,0 +1,50 @@
+# Kid Firewalls local stack: web console + backend API with persistent SQLite.
+#
+# Quick start:
+#   docker compose up --build
+#   open http://127.0.0.1:18745/
+#
+# The admin listener stays internal and is reached through the web reverse
+# proxy. Only host loopback is published:
+#   web      127.0.0.1:18745  -> nginx :80
+#   backend  127.0.0.1:18744  -> device API for Android/iOS simulators
+#
+# State is stored in the named volume `kid-firewalls-data`.
+# Reset it with `docker compose down -v`.
+#
+# Images use the same tags published to GitHub Container Registry; building is
+# the default local path. To use published release images instead:
+#   KIDFW_IMAGE_TAG=v11.0.0 docker compose pull
+#   KIDFW_IMAGE_TAG=v11.0.0 docker compose up
+
+name: kid-firewalls
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.backend
+    image: ghcr.io/mutex-solutions/kid-firewalls-backend:${KIDFW_IMAGE_TAG:-latest}
+    restart: unless-stopped
+    environment:
+      KIDFW_BIND_HOST: 0.0.0.0
+      KIDFW_DB: /var/lib/kid-firewalls/console.sqlite
+    volumes:
+      - kid-firewalls-data:/var/lib/kid-firewalls
+    ports:
+      - "127.0.0.1:18744:18744"
+
+  web:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.web
+    image: ghcr.io/mutex-solutions/kid-firewalls-web:${KIDFW_IMAGE_TAG:-latest}
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:18745:80"
+
+volumes:
+  kid-firewalls-data:

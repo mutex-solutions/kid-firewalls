@@ -11,8 +11,11 @@ Both listeners always bind to `127.0.0.1`. Configure them with environment varia
 | Admin listener | `KIDFW_ADMIN_PORT` | `--admin-port` | `18745` | `0` selects an ephemeral port for tests |
 | Device listener | `KIDFW_DEVICE_PORT` | `--device-port` | `18744` | Must differ from admin; native clients expect `18744` |
 | Database | `KIDFW_DB` | `--db` | unset | Must be an absolute path; unset means ephemeral in-memory state |
+| Bind address | `KIDFW_BIND_HOST` | `--bind-host` | `127.0.0.1` | Default loopback; `0.0.0.0` is only for the private Docker Compose network behind the web proxy |
 
 The native clients use port `18744`; map emulator loopback accordingly (see [Testing](../TESTING.md)). Leave `KIDFW_DB` unset for an in-memory session. Do not use environment files in the repository.
+
+The Compose stack sets `KIDFW_BIND_HOST=0.0.0.0` inside the backend container so the web service can reach the admin API over the private network. The backend admin port is not published to the host; only `web` (`127.0.0.1:18745`) and the device port (`127.0.0.1:18744`) are loopback-published.
 
 Useful commands:
 
