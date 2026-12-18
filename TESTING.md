@@ -31,6 +31,7 @@ For a synthetic integration test, map each guest’s loopback device port 18744 
 - `android.yml` — builds the debug and instrumentation APKs and runs Android static project checks. Instrumented tests that need hardware virtualization remain local/emulator-lab work.
 - `ios.yml` — builds the Simulator app and runs the hosted XCTest suite using Xcode 26 on a macOS runner.
 - `docker.yml` — builds the `backend` and `web` images, runs a Docker Compose smoke test, pushes both images to GitHub Container Registry on `v*` tags (and dev/manual tags), and creates a notes-only GitHub Release. No mobile binaries are attached to releases.
+- `security-scan.yml` — runs Trivy filesystem (vuln/secret/misconfig) and image scans for backend/web with a pinned Trivy release, daily and on PR/main/tag; `security-gate` requires both to pass.
 - `mobile-release.yml` — manual-only on `main`; uses the protected `mobile-release` environment to sign an Android APK, distribute it through Firebase App Distribution, archive/export a signed iOS IPA and upload it to TestFlight.
 
 All pull-request workflows use read-only permissions and no signing credentials. The release workflow expects these protected environment secrets (never commit them to the repository):
@@ -43,6 +44,8 @@ All pull-request workflows use read-only permissions and no signing credentials.
 | TestFlight upload | `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_APP_APPLE_ID`, `ASC_KEY_P8_BASE64` |
 
 The release jobs check whether their secrets are configured and skip signing with a notice when they are not. Never place keystores, `.p12`/`.p8` files, mobileprovision profiles or passwords in the repository.
+
+Dependabot configuration lives in `.github/dependabot.yml` (GitHub Actions, Android Gradle and Docker base images). Dependabot alerts/vulnerability alerts are managed from the private infrastructure repository (`vulnerability_alerts: true`).
 
 ## Source archive
 

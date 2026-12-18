@@ -1,10 +1,12 @@
 .dockerignore
+.github/dependabot.yml
 .github/pull_request_template.md
 .github/workflows/android.yml
 .github/workflows/ci.yml
 .github/workflows/docker.yml
 .github/workflows/ios.yml
 .github/workflows/mobile-release.yml
+.github/workflows/security-scan.yml
 .gitignore
 CONTRIBUTING.md
 LICENSE
