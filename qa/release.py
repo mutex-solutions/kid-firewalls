@@ -38,7 +38,8 @@ def validate(name, raw):
                 and p.suffix in SOURCE and not any(x.startswith('.') for x in p.parts)),
             'unexpected source type')
     if p.suffix == '.png':
-        require(name.startswith('apps/ios/Assets.xcassets/AppIcon.appiconset/')
+        require((name.startswith('apps/ios/Assets.xcassets/AppIcon.appiconset/')
+                 or name.startswith('docs/images/'))
                 and raw.startswith(b'\x89PNG\r\n\x1a\n') and len(raw) <= 2 * 1024 * 1024,
                 'unexpected binary source type')
         return
