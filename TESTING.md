@@ -53,7 +53,7 @@ GitHub Actions runs validation on pull requests and pushes to `main` or `v*` tag
 
 ```sh
 python3 -B scripts/ci.py package --output dist
-python3 -B qa/release.py verify dist/kid-firewalls-11.0.0.zip --commit "$(git rev-parse HEAD)" --repo .
+python3 -B qa/release.py verify dist/kid-firewalls-11.0.1.zip --commit "$(git rev-parse HEAD)" --repo .
 ```
 
 Use an empty output folder. `config/sources.txt` lists reviewed relative paths. Refresh `shared/*.sha256` when an application or contract input changes. Do not add private configuration, build outputs, local session data or credentials to the list. Keep a trusted copy of the expected archive digest separately.

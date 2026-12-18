@@ -166,6 +166,7 @@ The JSON config export contains profiles, policies and schedules, but deliberate
 - **Android CI** (`android.yml`) builds the debug and instrumentation APKs and runs static project checks.
 - **iOS CI** (`ios.yml`) builds the Simulator app and runs hosted XCTest with Xcode 26 on a macOS runner.
 - **Docker images** (`docker.yml`) builds the `backend` and `web` images, runs a Compose smoke test, and on `v*` tags pushes both to GitHub Container Registry and creates a notes-only GitHub Release. No Android/iOS binaries are attached to GitHub Releases.
+- **Security scanning** (`security-scan.yml`) runs pinned Trivy filesystem and image scans on pull requests, `main`, tags, daily and manual runs; `security-gate` requires all scans to pass. Dependabot version updates are configured in `.github/dependabot.yml`.
 - **Mobile release** (`mobile-release.yml`) is manual-only on `main`, uses the protected `mobile-release` environment, signs an Android APK and exports an iOS IPA; Android is distributed through Firebase App Distribution and iOS through TestFlight. Signing material is injected from protected environment secrets; no keys or profiles live in this repository.
 
 ## Security boundaries and non-goals

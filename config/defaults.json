@@ -1,6 +1,6 @@
 {
-  "version": "11.0.0",
-  "build": 12,
+  "version": "11.0.1",
+  "build": 13,
   "admin_port": 18745,
   "device_port": 18744,
   "timezone": "Asia/Ho_Chi_Minh",
