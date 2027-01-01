@@ -3,7 +3,7 @@
 # the backend service on the private Compose network. Runs as the non-root
 # `nginx` user on port 8080 with all writable paths under /tmp/nginx.
 
-FROM nginx:1.30.9-alpine3.24 AS runtime
+FROM nginx:1.31-alpine3.24 AS runtime
 
 RUN apk upgrade --no-cache \
  && install -d -o nginx -g nginx -m 700 /tmp/nginx
